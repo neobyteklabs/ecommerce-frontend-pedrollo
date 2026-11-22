@@ -1,0 +1,1041 @@
+{
+ "140pr": {
+  "aplicacion": {
+   "instalacion": [
+    "Sondas de nivel contra la marcha en seco",
+    "Soporte y cable de anclaje",
+    "Manómetro",
+    "Válvula de retención",
+    "Válvula de compuerta",
+    "Cuadro eléctrico"
+   ],
+   "puntos": [
+    "Trabaja sumergida dentro del pozo; en la superficie solo quedan la tubería, las válvulas y el tablero.",
+    "Válvula de retención incorporada en la impulsión de la bomba.",
+    "Impulsores flotantes patentados, para trabajo pesado y continuo.",
+    "Admite agua con hasta 400 g/m³ de arena."
+   ],
+   "texto": "Bombeo de aguas limpias en aplicaciones civiles, agrícolas e industriales: grupos de presión, sistemas contra incendio, irrigación y sistemas de agua pública.",
+   "titulo": "Dónde trabaja."
+  },
+  "datos": {
+   "cifras": [
+    {
+     "k": "Hidráulicas",
+     "n": "PR16, PR24 y PR34",
+     "v": "3"
+    },
+    {
+     "k": "Etapas",
+     "n": "según modelo",
+     "v": "2 a 22"
+    },
+    {
+     "k": "Descarga",
+     "n": "PR16: 2½″ · PR24 y PR34: 3″",
+     "v": "2½″ y 3″ NPT"
+    },
+    {
+     "k": "Diámetro",
+     "n": "para pozos de 6″",
+     "v": "145 mm"
+    },
+    {
+     "k": "Longitud de la bomba",
+     "n": "sin motor",
+     "v": "417 – 1,232 mm"
+    },
+    {
+     "k": "Peso de la bomba",
+     "n": "sin motor",
+     "v": "15 – 32 kg"
+    },
+    {
+     "k": "Velocidad",
+     "n": "a 60 Hz",
+     "v": "3,450 rpm"
+    },
+    {
+     "k": "Garantía",
+     "n": "condiciones generales de venta Pedrollo",
+     "v": "2 años"
+    }
+   ],
+   "tabla": {
+    "cols": [
+     "Hidráulica",
+     "Caudal",
+     "Etapas",
+     "Descarga"
+    ],
+    "filas": [
+     [
+      "140 PR16",
+      "hasta 480 l/min",
+      "2 a 22",
+      "2½″ NPT"
+     ],
+     [
+      "140 PR24",
+      "hasta 720 l/min",
+      "2 a 19",
+      "3″ NPT"
+     ],
+     [
+      "140 PR34",
+      "hasta 960 l/min",
+      "2 a 15",
+      "3″ NPT"
+     ]
+    ]
+   },
+   "titulo": "La ficha, en datos."
+  },
+  "fuente": "Ficha técnica Pedrollo 140 PR, 60 Hz."
+ },
+ "140ps": {
+  "aplicacion": {
+   "instalacion": [
+    "Sondas de nivel contra la marcha en seco",
+    "Soporte y cable de anclaje",
+    "Manómetro",
+    "Válvula de retención",
+    "Válvula de compuerta",
+    "Cuadro eléctrico"
+   ],
+   "puntos": [
+    "Trabaja sumergida dentro del pozo; en la superficie solo quedan la tubería, las válvulas y el tablero.",
+    "Entrega hasta 1,080 l/min y hasta 253 m de altura manométrica.",
+    "Impulsores y difusores en Noryl GFN2; camisa, rejilla y tornillería en acero inoxidable AISI 304.",
+    "Admite agua con hasta 50 g/m³ de arena."
+   ],
+   "texto": "Bombas semiaxiales de eficiencia muy elevada para agua limpia en aplicaciones industriales, civiles y agrícolas: sistemas de presión, sistemas contra incendio, riego y sistemas de agua pública.",
+   "titulo": "Dónde trabaja."
+  },
+  "datos": {
+   "cifras": [
+    {
+     "k": "Tipo de bomba",
+     "n": "hidráulica 140 PS42",
+     "v": "Semiaxial"
+    },
+    {
+     "k": "Etapas",
+     "n": "según modelo",
+     "v": "2 a 18"
+    },
+    {
+     "k": "Descarga",
+     "n": "toda la serie",
+     "v": "3″ NPT"
+    },
+    {
+     "k": "Diámetro",
+     "n": "para pozos de 6″",
+     "v": "145 mm"
+    },
+    {
+     "k": "Longitud de la bomba",
+     "n": "sin motor",
+     "v": "472 – 2,008 mm"
+    },
+    {
+     "k": "Peso de la bomba",
+     "n": "sin motor",
+     "v": "14 – 26 kg"
+    },
+    {
+     "k": "Rendimiento máximo",
+     "n": "de la bomba, según la ficha",
+     "v": "76.3 %"
+    },
+    {
+     "k": "Garantía",
+     "n": "condiciones generales de venta Pedrollo",
+     "v": "2 años"
+    }
+   ],
+   "titulo": "La ficha, en datos."
+  },
+  "fuente": "Ficha técnica Pedrollo 140 PS, 60 Hz."
+ },
+ "3sr": {
+  "aplicacion": {
+   "puntos": [
+    "Trabaja sumergida y en posición vertical, hasta 70 m por debajo del nivel del agua.",
+    "Admite agua con hasta 150 g/m³ de arena.",
+    "Rodamientos en acero inoxidable AISI 316L recubierto de óxido de cromo, para mayor durabilidad en presencia de arena.",
+    "Motor sumergible en baño de aceite, rebobinable: monofásico 220 V o trifásico 220 / 380 V.",
+    "Hasta 20 arranques por hora, a intervalos regulares."
+   ],
+   "texto": "Bombeo de agua limpia en suministro doméstico, riego y sistemas hídricos para pequeñas comunidades. Por su compacidad y ligereza se instala fácilmente en pozos de 3″ o más.",
+   "titulo": "Dónde trabaja."
+  },
+  "datos": {
+   "cifras": [
+    {
+     "k": "Hidráulicas",
+     "n": "3SR 1, 2, 4 y 5",
+     "v": "4"
+    },
+    {
+     "k": "Diámetro",
+     "n": "para pozos de 3″ o más",
+     "v": "76 mm"
+    },
+    {
+     "k": "Descarga",
+     "n": "toda la serie",
+     "v": "1″ NPT"
+    },
+    {
+     "k": "Potencia",
+     "n": "0.33 a 1.5 HP",
+     "v": "0.25 – 1.1 kW"
+    },
+    {
+     "k": "Longitud con motor",
+     "n": "según modelo",
+     "v": "614 – 1,404 mm"
+    },
+    {
+     "k": "Peso con motor",
+     "n": "según modelo",
+     "v": "8.7 – 15.7 kg"
+    },
+    {
+     "k": "Profundidad de uso",
+     "n": "por debajo del nivel del agua",
+     "v": "hasta 70 m"
+    },
+    {
+     "k": "Temperatura del líquido",
+     "n": "aguas limpias",
+     "v": "hasta +40 °C"
+    }
+   ],
+   "tabla": {
+    "cols": [
+     "Hidráulica",
+     "Caudal",
+     "Etapas"
+    ],
+    "filas": [
+     [
+      "3SR 1",
+      "hasta 35 l/min",
+      "8 a 39"
+     ],
+     [
+      "3SR 2",
+      "hasta 60 l/min",
+      "5 a 25"
+     ],
+     [
+      "3SR 4",
+      "hasta 110 l/min",
+      "3 a 14"
+     ],
+     [
+      "3SR 5",
+      "hasta 140 l/min",
+      "3 a 15"
+     ]
+    ]
+   },
+   "titulo": "La ficha, en datos."
+  },
+  "fuente": "Ficha técnica Pedrollo 3SR, 60 Hz."
+ },
+ "4block": {
+  "aplicacion": {
+   "puntos": [
+    "Lista para instalar: condensador y protector térmico del motor incorporados.",
+    "Trabaja sumergida, en posición vertical u horizontal, hasta 100 m por debajo del nivel del agua.",
+    "Rodetes flotantes independientes (sistema patentado): admite agua con hasta 200 g/m³ de arena.",
+    "Temperatura del líquido hasta +35 °C.",
+    "Hasta 20 arranques por hora, a intervalos regulares."
+   ],
+   "texto": "Suministro desde pozos de agua limpia, incluso en presencia de arena, en los sectores doméstico, civil y agrícola: distribución automática de agua con tanques precargados, riego y usos similares.",
+   "titulo": "Dónde trabaja."
+  },
+  "datos": {
+   "cifras": [
+    {
+     "k": "Hidráulicas",
+     "n": "4-BLOCK 2, 4, 6 y 8",
+     "v": "4"
+    },
+    {
+     "k": "Diámetro",
+     "n": "para pozos de 4″",
+     "v": "100 mm"
+    },
+    {
+     "k": "Descarga",
+     "n": "toda la serie",
+     "v": "1¼″"
+    },
+    {
+     "k": "Potencia",
+     "n": "0.5 a 1.5 HP, monofásica 220 V",
+     "v": "0.37 – 1.1 kW"
+    },
+    {
+     "k": "Longitud",
+     "n": "electrobomba completa",
+     "v": "539 – 766 mm"
+    },
+    {
+     "k": "Peso",
+     "n": "electrobomba completa",
+     "v": "10.0 – 15.7 kg"
+    },
+    {
+     "k": "Profundidad de uso",
+     "n": "por debajo del nivel del agua",
+     "v": "hasta 100 m"
+    },
+    {
+     "k": "Cable de alimentación",
+     "n": "incluido; apto para agua potable",
+     "v": "20 m"
+    }
+   ],
+   "tabla": {
+    "cols": [
+     "Hidráulica",
+     "Caudal",
+     "Etapas"
+    ],
+    "filas": [
+     [
+      "4-BLOCK 2",
+      "hasta 75 l/min",
+      "4 a 11"
+     ],
+     [
+      "4-BLOCK 4",
+      "hasta 120 l/min",
+      "3 a 7"
+     ],
+     [
+      "4-BLOCK 6",
+      "hasta 170 l/min",
+      "2 a 6"
+     ],
+     [
+      "4-BLOCK 8",
+      "hasta 225 l/min",
+      "2 a 4"
+     ]
+    ]
+   },
+   "titulo": "La ficha, en datos."
+  },
+  "fuente": "Ficha técnica Pedrollo 4-BLOCK, 60 Hz."
+ },
+ "4pd": {
+  "aplicacion": {
+   "puntos": [
+    "Eje en acero inoxidable DUPLEX: el doble de resistencia mecánica que los aceros AISI 304 / 316L.",
+    "Camisa en acero inoxidable AISI 316.",
+    "Rebobinable, con aceite atóxico.",
+    "Temperatura del líquido hasta +40 °C; flujo de refrigeración mínimo de 8 cm/s.",
+    "Hasta 20 arranques por hora, a intervalos regulares.",
+    "Ánodo de sacrificio disponible bajo pedido, para aguas agresivas o corrientes parásitas."
+   ],
+   "texto": "Motor sumergible de 4″ en baño de aceite para accionar bombas sumergibles de pozo. Se acopla debajo de la bomba, con dimensiones de acoplamiento según el estándar NEMA, y trabaja sumergido junto con ella.",
+   "titulo": "Dónde trabaja."
+  },
+  "datos": {
+   "cifras": [
+    {
+     "k": "Potencia",
+     "n": "0.5 a 10 HP",
+     "v": "0.37 – 7.5 kW"
+    },
+    {
+     "k": "Tensión",
+     "n": "monofásico 220 V · trifásico 380 V",
+     "v": "220 V / 380 V"
+    },
+    {
+     "k": "Velocidad",
+     "n": "2 polos, 60 Hz",
+     "v": "≈ 3,450 rpm"
+    },
+    {
+     "k": "Diámetro",
+     "n": "para pozos de 4″",
+     "v": "92 mm"
+    },
+    {
+     "k": "Longitud",
+     "n": "según potencia",
+     "v": "331 – 800 mm"
+    },
+    {
+     "k": "Peso",
+     "n": "según potencia",
+     "v": "7.5 – 30 kg"
+    },
+    {
+     "k": "Profundidad de uso",
+     "n": "por debajo del nivel del agua",
+     "v": "hasta 200 m"
+    },
+    {
+     "k": "Protección",
+     "n": "aislamiento clase F, servicio continuo S1",
+     "v": "IP 68"
+    }
+   ],
+   "titulo": "La ficha, en datos."
+  },
+  "fuente": "Ficha técnica Pedrollo 4PD, 60 Hz."
+ },
+ "4sr": {
+  "aplicacion": {
+   "puntos": [
+    "Trabaja sumergida, en posición vertical; en horizontal, con un límite de etapas según el modelo.",
+    "Rodamientos en acero inoxidable AISI 316L recubiertos de óxido de cromo, para mayor resistencia a la arena.",
+    "Motor 4PD en baño de aceite, rebobinable; monofásico 220 V o trifásico 380 V.",
+    "Hasta 20 arranques por hora, a intervalos regulares.",
+    "En tanques de acumulación, ríos o lagos debe llevar camisa de refrigeración externa."
+   ],
+   "texto": "Bombeo de agua limpia en los campos doméstico, civil e industrial: distribución de agua en combinación con tanques precargados, riego, instalaciones de lavado y aumento de presión.",
+   "titulo": "Dónde trabaja."
+  },
+  "datos": {
+   "cifras": [
+    {
+     "k": "Hidráulicas",
+     "n": "4SR 60G, 75G y 90G",
+     "v": "3"
+    },
+    {
+     "k": "Descarga",
+     "n": "toda la serie",
+     "v": "2″ NPT"
+    },
+    {
+     "k": "Potencia",
+     "n": "1.5 a 10 HP",
+     "v": "1.1 – 7.5 kW"
+    },
+    {
+     "k": "Etapas",
+     "n": "según modelo",
+     "v": "3 a 25"
+    },
+    {
+     "k": "Longitud con motor",
+     "n": "versiones trifásicas",
+     "v": "685 – 2,348 mm"
+    },
+    {
+     "k": "Peso con motor",
+     "n": "versiones trifásicas",
+     "v": "13.0 – 44.1 kg"
+    },
+    {
+     "k": "Profundidad de uso",
+     "n": "por debajo del nivel del agua",
+     "v": "hasta 200 m"
+    },
+    {
+     "k": "Temperatura del líquido",
+     "n": "aguas limpias",
+     "v": "hasta +40 °C"
+    }
+   ],
+   "tabla": {
+    "cols": [
+     "Hidráulica",
+     "Caudal",
+     "Etapas"
+    ],
+    "filas": [
+     [
+      "4SR 60G",
+      "hasta 300 l/min",
+      "4 a 25"
+     ],
+     [
+      "4SR 75G",
+      "hasta 380 l/min",
+      "3 a 19"
+     ],
+     [
+      "4SR 90G",
+      "hasta 450 l/min",
+      "3 a 15"
+     ]
+    ]
+   },
+   "titulo": "La ficha, en datos."
+  },
+  "fuente": "Ficha técnica Pedrollo 4SR, 60 Hz."
+ },
+ "4sr-n": {
+  "aplicacion": {
+   "puntos": [
+    "Trabaja sumergida, hasta 200 m por debajo del nivel del agua; en horizontal, con un límite de etapas según el modelo.",
+    "Rodetes y difusores en Noryl; admite agua con hasta 150 g/m³ de arena.",
+    "Rodamientos en acero inoxidable AISI 316L recubiertos de óxido de cromo, para mayor resistencia a la arena.",
+    "Motor 4PD en baño de aceite, rebobinable; monofásico 220 V o trifásico 380 V.",
+    "Hasta 20 arranques por hora, a intervalos regulares."
+   ],
+   "texto": "Bombeo de agua limpia en los campos doméstico, civil e industrial: distribución de agua en combinación con tanques precargados, riego, instalaciones de lavado y aumento de presión.",
+   "titulo": "Dónde trabaja."
+  },
+  "datos": {
+   "cifras": [
+    {
+     "k": "Hidráulicas",
+     "n": "4SR 60G-N, 75G-N, 90G-N y 105G-N",
+     "v": "4"
+    },
+    {
+     "k": "Diámetro",
+     "n": "para pozos de 4″",
+     "v": "98 mm"
+    },
+    {
+     "k": "Descarga",
+     "n": "toda la serie",
+     "v": "2″ NPT"
+    },
+    {
+     "k": "Potencia",
+     "n": "1 a 10 HP",
+     "v": "0.75 – 7.5 kW"
+    },
+    {
+     "k": "Etapas",
+     "n": "según modelo",
+     "v": "3 a 28"
+    },
+    {
+     "k": "Longitud con motor",
+     "n": "versiones trifásicas",
+     "v": "684 – 2,665 mm"
+    },
+    {
+     "k": "Peso con motor",
+     "n": "versiones trifásicas",
+     "v": "11.8 – 45.1 kg"
+    },
+    {
+     "k": "Arena admitida",
+     "n": "aguas limpias, hasta +40 °C",
+     "v": "hasta 150 g/m³"
+    }
+   ],
+   "tabla": {
+    "cols": [
+     "Hidráulica",
+     "Caudal"
+    ],
+    "filas": [
+     [
+      "4SR 60G-N",
+      "hasta 300 l/min"
+     ],
+     [
+      "4SR 75G-N",
+      "hasta 350 l/min"
+     ],
+     [
+      "4SR 90G-N",
+      "hasta 430 l/min"
+     ],
+     [
+      "4SR 105G-N",
+      "hasta 550 l/min"
+     ]
+    ]
+   },
+   "titulo": "La ficha, en datos."
+  },
+  "fuente": "Ficha técnica Pedrollo 4SR (versión 4SR-N), 60 Hz."
+ },
+ "4sr-s": {
+  "aplicacion": {
+   "puntos": [
+    "Rodetes flotantes con sistema hidráulico patentado: resistencia al desgaste por arena diez veces superior, según la ficha del fabricante.",
+    "Admite agua con hasta 200 g/m³ de arena.",
+    "Inductor patentado de serie: alta capacidad de cebado en pozos con gas o aire mezclado en el agua.",
+    "Trabaja sumergida, hasta 200 m por debajo del nivel del agua; en horizontal, con un límite de etapas según el modelo.",
+    "Motor 4PD en baño de aceite, rebobinable; monofásico 220 V o trifásico 380 V."
+   ],
+   "texto": "Bombeo de agua limpia en los campos doméstico, civil e industrial: distribución de agua en combinación con tanques precargados, riego, instalaciones de lavado y aumento de presión.",
+   "titulo": "Dónde trabaja."
+  },
+  "datos": {
+   "cifras": [
+    {
+     "k": "Hidráulicas",
+     "n": "de 4SR 7G-S a 45G-S",
+     "v": "6"
+    },
+    {
+     "k": "Diámetro",
+     "n": "para pozos de 4″",
+     "v": "98 mm"
+    },
+    {
+     "k": "Descarga",
+     "n": "1¼″ hasta 25G-S · 2″ en 33G-S y 45G-S",
+     "v": "1¼″ y 2″ NPT"
+    },
+    {
+     "k": "Potencia",
+     "n": "0.5 a 10 HP",
+     "v": "0.37 – 7.5 kW"
+    },
+    {
+     "k": "Etapas",
+     "n": "según modelo",
+     "v": "3 a 42"
+    },
+    {
+     "k": "Longitud con motor",
+     "n": "versiones trifásicas",
+     "v": "569 – 2,218 mm"
+    },
+    {
+     "k": "Peso con motor",
+     "n": "versiones trifásicas",
+     "v": "10.2 – 47.0 kg"
+    },
+    {
+     "k": "Arena admitida",
+     "n": "aguas limpias, hasta +40 °C",
+     "v": "hasta 200 g/m³"
+    }
+   ],
+   "tabla": {
+    "cols": [
+     "Hidráulica",
+     "Caudal"
+    ],
+    "filas": [
+     [
+      "4SR 7G-S",
+      "hasta 40 l/min"
+     ],
+     [
+      "4SR 10G-S",
+      "hasta 55 l/min"
+     ],
+     [
+      "4SR 13G-S",
+      "hasta 75 l/min"
+     ],
+     [
+      "4SR 25G-S",
+      "hasta 130 l/min"
+     ],
+     [
+      "4SR 33G-S",
+      "hasta 200 l/min"
+     ],
+     [
+      "4SR 45G-S",
+      "hasta 240 l/min"
+     ]
+    ]
+   },
+   "titulo": "La ficha, en datos."
+  },
+  "fuente": "Ficha técnica Pedrollo 4SR (versión 4SR-S), 60 Hz."
+ },
+ "6pd": {
+  "aplicacion": {
+   "puntos": [
+    "Eje en acero inoxidable DUPLEX: el doble de resistencia mecánica que los aceros AISI 304 / 316L.",
+    "Camisa en acero inoxidable AISI 316.",
+    "Rebobinable, con aceite atóxico.",
+    "Temperatura del líquido hasta +35 °C; flujo de refrigeración mínimo de 8 cm/s.",
+    "Hasta 30 arranques por hora, a intervalos regulares.",
+    "Bajo pedido, con doble cable de alimentación para arranque estrella / triángulo."
+   ],
+   "texto": "Motor sumergible de 6″ en baño de aceite para accionar bombas sumergibles de pozo. Se acopla debajo de la bomba, con dimensiones de acoplamiento según el estándar NEMA, y trabaja sumergido junto con ella.",
+   "titulo": "Dónde trabaja."
+  },
+  "datos": {
+   "cifras": [
+    {
+     "k": "Potencia",
+     "n": "5.5 a 50 HP",
+     "v": "4 – 37 kW"
+    },
+    {
+     "k": "Tensión trifásica",
+     "n": "220 V hasta 22 kW",
+     "v": "220 / 380 / 460 V"
+    },
+    {
+     "k": "Velocidad",
+     "n": "2 polos, 60 Hz",
+     "v": "≈ 3,450 rpm"
+    },
+    {
+     "k": "Rendimiento",
+     "n": "según potencia",
+     "v": "75 – 84 %"
+    },
+    {
+     "k": "Longitud",
+     "n": "según potencia",
+     "v": "595 – 1,233 mm"
+    },
+    {
+     "k": "Peso",
+     "n": "según potencia",
+     "v": "33 – 92 kg"
+    },
+    {
+     "k": "Profundidad de uso",
+     "n": "por debajo del nivel del agua",
+     "v": "hasta 200 m"
+    },
+    {
+     "k": "Protección",
+     "n": "aislamiento clase F, servicio continuo S1",
+     "v": "IP 68"
+    }
+   ],
+   "titulo": "La ficha, en datos."
+  },
+  "fuente": "Ficha técnica Pedrollo 6PD, 60 Hz."
+ },
+ "fluid-solar": {
+  "aplicacion": {
+   "puntos": [
+    "El control electrónico integrado en el motor regula la velocidad para aprovechar la energía disponible en cada momento: más sol, más caudal.",
+    "Puede trabajar con menos módulos de los recomendados, con rendimiento reducido.",
+    "Motor de imanes permanentes de alta eficiencia, rebobinable.",
+    "Trabaja sumergida, hasta 100 m por debajo del nivel del agua; líquido hasta +35 °C y hasta 200 g/m³ de arena.",
+    "Cable de alimentación aprobado para uso en agua potable."
+   ],
+   "texto": "Bombea agua limpia de un pozo usando la energía de módulos fotovoltaicos, sin depender de la red eléctrica. Uso doméstico y agrícola.",
+   "titulo": "Dónde trabaja."
+  },
+  "datos": {
+   "cifras": [
+    {
+     "k": "Hidráulicas",
+     "n": "FLUID SOLAR 1, 2, 4 y 6",
+     "v": "4"
+    },
+    {
+     "k": "Potencia absorbida",
+     "n": "según modelo",
+     "v": "750 y 1,500 W"
+    },
+    {
+     "k": "Módulos fotovoltaicos",
+     "n": "potencia total para el rendimiento nominal",
+     "v": "980 y 1,960 Wp"
+    },
+    {
+     "k": "Tensión de cada módulo",
+     "n": "tensión de vacío",
+     "v": "35 – 55 VDC"
+    },
+    {
+     "k": "Diámetro",
+     "n": "para pozos de 4″",
+     "v": "100 mm"
+    },
+    {
+     "k": "Descarga",
+     "n": "toda la serie",
+     "v": "1¼″"
+    },
+    {
+     "k": "Longitud",
+     "n": "electrobomba completa",
+     "v": "601 – 956 mm"
+    },
+    {
+     "k": "Peso",
+     "n": "con cuadro eléctrico",
+     "v": "12.5 – 18.5 kg"
+    }
+   ],
+   "tabla": {
+    "cols": [
+     "Hidráulica",
+     "Caudal",
+     "Altura"
+    ],
+    "filas": [
+     [
+      "FLUID SOLAR 1",
+      "hasta 40 l/min",
+      "hasta 194.5 m"
+     ],
+     [
+      "FLUID SOLAR 2",
+      "hasta 70 l/min",
+      "hasta 134 m"
+     ],
+     [
+      "FLUID SOLAR 4",
+      "hasta 120 l/min",
+      "hasta 93 m"
+     ],
+     [
+      "FLUID SOLAR 6",
+      "hasta 180 l/min",
+      "hasta 68 m"
+     ]
+    ]
+   },
+   "titulo": "La ficha, en datos."
+  },
+  "fuente": "Ficha técnica Pedrollo FLUID SOLAR, 60 Hz."
+ },
+ "p-1000": {
+  "aplicacion": {
+   "puntos": [
+    "Rebobinable; camisa en acero inoxidable y soportes en hierro fundido G25.",
+    "Rotor con eje en AISI 431 y cojinetes de grafito.",
+    "Temperatura máxima del agua 30 °C; bajo pedido, bobinado para agua hasta 50 °C.",
+    "Hasta 10 arranques por hora; variación de tensión admitida de ± 10 %.",
+    "Aislamiento clase F y protección IP 68; factor de servicio 1.15.",
+    "Bajo pedido: arranque estrella-triángulo, sello mecánico, sensor de temperatura PT100 y construcción totalmente en acero inoxidable."
+   ],
+   "texto": "Motor sumergible de 10″ para accionar bombas sumergibles de pozo en uso civil, agrícola e industrial. Se acopla debajo de la bomba, con acoplamiento NEMA, y trabaja sumergido junto con ella.",
+   "titulo": "Dónde trabaja."
+  },
+  "datos": {
+   "cifras": [
+    {
+     "k": "Potencia",
+     "n": "100 a 250 HP",
+     "v": "75 – 184 kW"
+    },
+    {
+     "k": "Tensión trifásica",
+     "n": "según modelo",
+     "v": "230 / 400 / 460 V"
+    },
+    {
+     "k": "Eficiencia",
+     "n": "a plena carga, según modelo",
+     "v": "hasta 89.6 %"
+    },
+    {
+     "k": "Diámetro",
+     "n": "para pozos de 10″; acoplamiento NEMA",
+     "v": "240 mm"
+    },
+    {
+     "k": "Longitud",
+     "n": "según potencia",
+     "v": "1,284 – 1,984 mm"
+    },
+    {
+     "k": "Peso",
+     "n": "según potencia",
+     "v": "270 – 480 kg"
+    },
+    {
+     "k": "Carga axial",
+     "n": "suspensión tipo Mitchell",
+     "v": "60,000 N"
+    },
+    {
+     "k": "Garantía",
+     "n": "condiciones generales de venta Pedrollo",
+     "v": "2 años"
+    }
+   ],
+   "titulo": "La ficha, en datos."
+  },
+  "fuente": "Ficha técnica Pedrollo P1000, 60 Hz."
+ },
+ "p-600": {
+  "aplicacion": {
+   "puntos": [
+    "Rebobinable; camisa en acero inoxidable y soportes en hierro fundido G25.",
+    "Rotor con eje en AISI 431 y cojinetes de grafito; suspensión tipo Mitchell.",
+    "Temperatura máxima del agua 30 °C; hasta 50 °C con bobinado PE2+PA.",
+    "Hasta 15 arranques por hora; variación de tensión admitida de ± 10 %.",
+    "Bajo pedido: arranque estrella-triángulo, sello mecánico, sensor de temperatura PT100 y construcción totalmente en acero inoxidable."
+   ],
+   "texto": "Motor sumergible de 6″ para accionar bombas sumergibles de pozo en uso civil, agrícola e industrial. Se acopla debajo de la bomba, con acoplamiento NEMA, y trabaja sumergido junto con ella.",
+   "titulo": "Dónde trabaja."
+  },
+  "datos": {
+   "cifras": [
+    {
+     "k": "Potencia",
+     "n": "7.5 a 50 HP",
+     "v": "5.5 – 37 kW"
+    },
+    {
+     "k": "Tensión trifásica",
+     "n": "según modelo",
+     "v": "230 / 400 / 460 V"
+    },
+    {
+     "k": "Diámetro",
+     "n": "para pozos de 6″; acoplamiento NEMA",
+     "v": "145 mm"
+    },
+    {
+     "k": "Longitud",
+     "n": "según potencia",
+     "v": "671 – 1,341 mm"
+    },
+    {
+     "k": "Peso",
+     "n": "según potencia",
+     "v": "45 – 118 kg"
+    },
+    {
+     "k": "Carga axial",
+     "n": "hasta 15 kW · de 18.5 a 37 kW",
+     "v": "16,000 / 25,000 N"
+    },
+    {
+     "k": "Protección",
+     "n": "aislamiento clase F, factor de servicio 1.15",
+     "v": "IP 68"
+    },
+    {
+     "k": "Garantía",
+     "n": "condiciones generales de venta Pedrollo",
+     "v": "2 años"
+    }
+   ],
+   "titulo": "La ficha, en datos."
+  },
+  "fuente": "Ficha técnica Pedrollo P600, 60 Hz."
+ },
+ "p-800": {
+  "aplicacion": {
+   "puntos": [
+    "Rebobinable; camisa en acero inoxidable y soportes en hierro fundido G25.",
+    "Rotor con eje en AISI 431 y cojinetes de grafito; suspensión tipo Mitchell.",
+    "Temperatura máxima del agua 30 °C; bajo pedido, bobinado para agua hasta 50 °C.",
+    "Hasta 10 arranques por hora; variación de tensión admitida de ± 10 %.",
+    "Bajo pedido: arranque estrella-triángulo, sello mecánico, sensor de temperatura PT100 y construcción totalmente en acero inoxidable."
+   ],
+   "texto": "Motor sumergible de 8″ para accionar bombas sumergibles de pozo en uso civil, agrícola e industrial. Se acopla debajo de la bomba, con acoplamiento NEMA, y trabaja sumergido junto con ella.",
+   "titulo": "Dónde trabaja."
+  },
+  "datos": {
+   "cifras": [
+    {
+     "k": "Potencia",
+     "n": "40 a 150 HP",
+     "v": "30 – 110 kW"
+    },
+    {
+     "k": "Tensión trifásica",
+     "n": "según modelo",
+     "v": "230 / 400 / 460 V"
+    },
+    {
+     "k": "Diámetro",
+     "n": "para pozos de 8″; acoplamiento NEMA",
+     "v": "194 mm"
+    },
+    {
+     "k": "Longitud",
+     "n": "según potencia",
+     "v": "993 – 1,733 mm"
+    },
+    {
+     "k": "Peso",
+     "n": "según potencia",
+     "v": "150 – 300 kg"
+    },
+    {
+     "k": "Carga axial",
+     "n": "suspensión tipo Mitchell",
+     "v": "45,000 N"
+    },
+    {
+     "k": "Protección",
+     "n": "aislamiento clase F, factor de servicio 1.15",
+     "v": "IP 68"
+    },
+    {
+     "k": "Garantía",
+     "n": "condiciones generales de venta Pedrollo",
+     "v": "2 años"
+    }
+   ],
+   "titulo": "La ficha, en datos."
+  },
+  "fuente": "Ficha técnica Pedrollo P800, 60 Hz."
+ },
+ "px-1000": {
+  "aplicacion": {
+   "puntos": [
+    "Rebobinable; camisa en acero inoxidable y soportes superior e inferior en acero inoxidable AISI 304.",
+    "Rotor con eje en AISI 431 y cojinetes de grafito.",
+    "Temperatura máxima del agua 30 °C; bajo pedido, bobinado para agua hasta 50 °C.",
+    "Hasta 10 arranques por hora; variación de tensión admitida de ± 10 %.",
+    "Aislamiento clase F y protección IP 68; factor de servicio 1.15.",
+    "Bajo pedido: arranque estrella-triángulo, sello mecánico, sensor de temperatura PT100 y construcción totalmente en acero inoxidable AISI 316, Dúplex o AISI 904."
+   ],
+   "texto": "Motor sumergible de 10″ en acero inoxidable para accionar bombas sumergibles de pozo en uso civil, agrícola e industrial. Se acopla debajo de la bomba, con acoplamiento NEMA, y trabaja sumergido junto con ella.",
+   "titulo": "Dónde trabaja."
+  },
+  "datos": {
+   "cifras": [
+    {
+     "k": "Potencia",
+     "n": "100 a 250 HP",
+     "v": "75 – 184 kW"
+    },
+    {
+     "k": "Tensión trifásica",
+     "n": "según modelo",
+     "v": "230 / 400 / 460 V"
+    },
+    {
+     "k": "Eficiencia",
+     "n": "a plena carga, según modelo",
+     "v": "hasta 89.6 %"
+    },
+    {
+     "k": "Diámetro",
+     "n": "para pozos de 10″; acoplamiento NEMA",
+     "v": "240 mm"
+    },
+    {
+     "k": "Longitud",
+     "n": "según potencia",
+     "v": "1,284 – 1,984 mm"
+    },
+    {
+     "k": "Peso",
+     "n": "según potencia",
+     "v": "270 – 480 kg"
+    },
+    {
+     "k": "Carga axial",
+     "n": "suspensión tipo Mitchell",
+     "v": "60,000 N"
+    },
+    {
+     "k": "Garantía",
+     "n": "condiciones generales de venta Pedrollo",
+     "v": "2 años"
+    }
+   ],
+   "titulo": "La ficha, en datos."
+  },
+  "fuente": "Ficha técnica Pedrollo PX1000, 60 Hz."
+ }
+}

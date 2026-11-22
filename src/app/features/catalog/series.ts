@@ -4,6 +4,8 @@ import { isPlatformBrowser, LowerCasePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { SERIES } from '../../core/catalog';
+import DESPIECES from '../../core/data/series-despiece.json';
+import FICHAS from '../../core/data/series-ficha.json';
 import { seriesBySlug, familyOfSeries } from '../../core/resources';
 import { ProductService, cutsVisible } from '../../core/products';
 import { StorefrontApi } from '../../core/api/storefront-api';
@@ -15,6 +17,12 @@ import { InlineMedia } from '../../shared/directives/inline-media';
 /** Página de serie. Con contenido narrativo (SERIES) se muestra el formato tipo Apple;
  *  sin él, un formato genérico construido solo con el manifiesto: foto oficial, ficha 60 Hz y modelos. */
 import { NotFound } from '../errors/not-found';
+interface Despiece { img: string; ancho: number; alto: number; piezas: { nombre: string; img: string; cajas: { x: number; y: number; w: number; h: number }[] }[]; aplicacion?: { img: string; tipo: string; pie: string }[]; pestanas?: { curvas?: Curva[]; modelos?: Modelos } }
+interface Curva { nombre: string; img: string; ancho: number; alto: number }
+interface Modelos { img: string; ancho: number; alto: number; nota?: string; items: { nombre: string; mm: number }[] }
+interface Pestana { curvas?: Curva[]; modelos?: Modelos; imagen?: { img: string; clase: string; alt: string }; nota?: string }
+interface Ficha { fuente: string; datos: { titulo: string; cifras: { k: string; v: string; n: string }[]; tabla?: { cols: string[]; filas: string[][] } }; aplicacion: { titulo: string; texto: string; puntos: string[]; instalacion?: string[] } }
+
 @Component({
   selector: 'bsv-series', imports: [RouterLink, LowerCasePipe, Icon, ImgSlot, ProductCard, Reveal, Spotlight, CountUp, InlineMedia, NotFound],
   host: { 'data-page': 'Serie', class: 'block' },
@@ -35,7 +43,17 @@ import { NotFound } from '../errors/not-found';
   <section class="s-section" id="detalle" style="padding-top:0" data-component="DetailTabs"><div class="container">
     <div class="s-head"><span class="eyebrow" bsvReveal>Vista general</span><h2 bsvReveal [revealIndex]="1">Mírala a detalle.</h2></div>
     <div class="detail-tabs" role="tablist">@for (t of c.tabs; track t.name; let i = $index) { <button role="tab" [attr.aria-selected]="i === tab()" (click)="tab.set(i)">{{ t.name }}</button> }</div>
-    <div class="detail">@let t = c.tabs[tab()]; <bsv-img-slot [slot]="t.slot" [scene]="true" [alt]="t.name" /><p><b>{{ t.name }}.</b> {{ t.text }}</p></div>
+    <div class="detail">@let t = c.tabs[tab()]; @let px = pestana(t.name);
+      @if (px?.curvas; as cs) {
+        <div class="pest curvas"><div class="pest-chips" role="tablist" aria-label="Hidráulica">@for (cv of cs; track cv.nombre; let k = $index) { <button type="button" role="tab" [attr.aria-selected]="k === curva()" (click)="curva.set(k)">{{ cv.nombre }}</button> }</div>
+          @let cv = cs[curva()] ?? cs[0]; <img [src]="cv.img" [alt]="'Curvas de prestaciones ' + cv.nombre + ' a 60 Hz, de la ficha técnica Pedrollo'" [width]="cv.ancho" [height]="cv.alto" loading="lazy" decoding="async" draggable="false" /></div>
+      } @else if (px?.modelos; as m) {
+        <div class="pest modelos"><img [src]="m.img" [alt]="'Modelos de la ' + c.name + ' a escala: ' + nombresModelos()" [width]="m.ancho" [height]="m.alto" loading="lazy" decoding="async" draggable="false" />
+          <ol [style.grid-template-columns]="'repeat(' + m.items.length + ', 1fr)'">@for (it of m.items; track it.nombre) { <li><b>{{ it.nombre }}</b><span>{{ it.mm }} mm</span></li> }</ol></div>
+      } @else if (px?.imagen; as im) {
+        <div class="pest" [class]="'pest ' + im.clase"><img [src]="im.img" [alt]="im.alt" loading="lazy" decoding="async" draggable="false" /></div>
+      } @else { <bsv-img-slot [slot]="t.slot" [scene]="true" [alt]="t.name" /> }
+      <p><b>{{ t.name }}.</b> {{ t.text }}@if (px?.nota; as nota) { <small class="pest-nota">{{ nota }}</small> }</p></div>
   </div></section>
 
   @if (c.perf.stats.length) {
@@ -50,8 +68,29 @@ import { NotFound } from '../errors/not-found';
   @if (c.eng.tiles.length) {
   <section class="s-section" id="ingenieria" data-component="EngineeringBento"><div class="container">
     <div class="s-head"><span class="eyebrow" bsvReveal>Ingeniería</span><h2 bsvReveal [revealIndex]="1">{{ c.eng.head }}</h2><p bsvReveal [revealIndex]="2">{{ c.eng.lead }}</p></div>
-    <div class="bento">@for (tl of c.eng.tiles; track tl.title; let i = $index) {
-      <div class="tile" [class]="'tile w' + tl.w + (tl.tone ? ' ' + tl.tone : '')" bsvSpotlight bsvReveal="scale" [revealIndex]="i"><span class="eyebrow">{{ tl.eyebrow }}</span><h3>{{ tl.title }}</h3><p>{{ tl.text }}</p>@if (tl.slot) { <bsv-img-slot [slot]="tl.slot" /> }</div> }</div>
+    @if (despiece(); as d) {
+    <div class="despiece" bsvReveal><div class="lienzo" [style.aspect-ratio]="d.ancho + ' / ' + d.alto">
+      <img [src]="d.img" [alt]="'Despiece de la ' + c.name + ': ' + nombresPiezas()" loading="lazy" decoding="async" draggable="false" />
+      @for (p of d.piezas; track p.nombre) { @for (b of p.cajas; track $index) {
+        <span class="caja" [class.on]="pieza() === p.nombre" [style.left.%]="b.x * 100" [style.top.%]="b.y * 100" [style.width.%]="b.w * 100" [style.height.%]="b.h * 100" (mouseenter)="pieza.set(p.nombre)" (mouseleave)="pieza.set(null)"></span> } }
+    </div></div>
+    }
+    <div class="bento">@for (tl of tiles(); track tl.title; let i = $index) {
+      <div class="tile" [class]="'tile w' + tl.w + (tl.tone ? ' ' + tl.tone : '') + (piezaDe(tl.eyebrow) ? ' con-pieza' : '') + (pieza() && pieza() === piezaDe(tl.eyebrow)?.nombre ? ' on' : '')" bsvSpotlight bsvReveal="scale" [revealIndex]="i" (mouseenter)="pieza.set(piezaDe(tl.eyebrow)?.nombre ?? null)" (mouseleave)="pieza.set(null)"><span class="eyebrow">{{ tl.eyebrow }}</span><h3>{{ tl.title }}</h3><p>{{ tl.text }}</p>@if (piezaDe(tl.eyebrow); as p) { <img class="pieza" [src]="p.img" [alt]="tl.eyebrow + ' de la ' + c.name + ', ' + tl.title" loading="lazy" decoding="async" draggable="false" /> } @else if (tl.slot) { <bsv-img-slot [slot]="tl.slot" /> }</div> }</div>
+    @if (ficha(); as f) {
+    <div class="ficha-datos" bsvReveal>
+      <div class="fd-head"><span class="eyebrow">Datos</span><h3>{{ f.datos.titulo }}</h3></div>
+      <dl class="cifras">@for (x of f.datos.cifras; track x.k) { <div><dt>{{ x.k }}</dt><dd>{{ x.v }}</dd><small>{{ x.n }}</small></div> }</dl>
+      @if (f.datos.tabla; as t) { <div class="fd-tabla"><table><thead><tr>@for (h of t.cols; track h) { <th>{{ h }}</th> }</tr></thead><tbody>@for (row of t.filas; track row[0]) { <tr>@for (v of row; track $index) { <td>{{ v }}</td> }</tr> }</tbody></table></div> }
+      <p class="fd-fuente">{{ f.fuente }} @if (r.tecnico.ficha_60hz) { <a [href]="r.tecnico.ficha_60hz" target="_blank" rel="noopener">Abrir la ficha (PDF)</a> }</p>
+    </div>
+    <div class="aplicacion" bsvReveal>
+      <div class="ap-texto"><span class="eyebrow">Aplicación</span><h3>{{ f.aplicacion.titulo }}</h3><p>{{ f.aplicacion.texto }}</p>
+        <ul>@for (p of f.aplicacion.puntos; track p) { <li>{{ p }}</li> }</ul>
+        @if (f.aplicacion.instalacion?.length) { <h4>En una instalación típica</h4><p class="ap-inst">{{ f.aplicacion.instalacion!.join(' · ') }}</p> }</div>
+      @if (despiece()?.aplicacion; as imgs) { <div class="ap-imgs">@for (im of imgs; track im.img) { <figure [class]="im.tipo"><img [src]="im.img" [alt]="im.pie + ' · ' + c.name" loading="lazy" decoding="async" draggable="false" /><figcaption>{{ im.pie }}</figcaption></figure> }</div> }
+    </div>
+    }
   </div></section>
   }
   } @else {
@@ -95,7 +134,6 @@ import { NotFound } from '../errors/not-found';
   <section class="s-section ivory" id="comparar" data-component="CompareModels"><div class="container">
     <div class="s-head"><span class="eyebrow" bsvReveal>Modelos</span><h2 bsvReveal [revealIndex]="1">{{ c()?.compare?.head ?? 'Modelos de la serie ' + r.serie }}</h2><p bsvReveal [revealIndex]="2">{{ c()?.compare?.lead ?? 'Modelos registrados en el CRM de BSV. Las especificaciones se validaron contra la ficha técnica 60 Hz.' }}</p></div>
     <div class="product-grid">@for (p of products(); track p.id; let i = $index) { <bsv-product-card [p]="p" bsvReveal="scale" [revealIndex]="i % 4" /> }</div>
-    @if (r.modelos_en_ficha_60hz.length) { <p class="small muted" style="margin-top:var(--space-5)">Modelos que aparecen en la ficha 60 Hz: {{ r.modelos_en_ficha_60hz.join(' · ') }}.</p> }
   </div></section>
 
   @if (c(); as c) {
@@ -120,6 +158,33 @@ export class Series {
   res = computed(() => seriesBySlug(this.serie()));
   fam = computed(() => familyOfSeries(this.serie()));
   c = computed(() => SERIES[this.serie()] ?? null);
+  /** Despiece de la serie («De qué está hecha»): lo instala `tools/series/instalar_despiece.py`. Sin entrada, la sección queda como antes. */
+  despiece = computed(() => (DESPIECES as Record<string, Despiece>)[this.serie()] ?? null);
+  /** Hidráulica elegida en la pestaña de prestaciones (cada una tiene su gráfica en la ficha). */
+  curva = linkedSignal<string, number>({ source: () => this.serie(), computation: () => 0 });
+  nombresModelos = computed(() => (this.despiece()?.pestanas?.modelos?.items ?? []).map(i => `${i.nombre} (${i.mm} mm)`).join(', '));
+  /** Qué enseña cada pestaña cuando la serie ya tiene sus imágenes propias; sin ellas, el hueco de siempre. */
+  pestana(nombre: string): Pestana | null {
+    const d = this.despiece(); if (!d) { return null; } const n = nombre.toLowerCase(); const serie = this.c()?.name ?? '';
+    // Prestaciones = lo que entrega en sitio (la escena real); Límites de uso = hasta dónde llega cada modelo (las curvas de la ficha).
+    const escena = d.aplicacion?.find(x => x.tipo === 'ancha');
+    if (n.startsWith('prestaciones') && escena) { return { imagen: { img: escena.img, clase: 'escena', alt: 'Instalación de la ' + serie + ' en operación' }, nota: 'Imagen ilustrativa de una instalación en operación.' }; }
+    if (n.startsWith('límites') && d.pestanas?.curvas?.length) { return { curvas: d.pestanas.curvas, nota: 'Campo de trabajo de cada modelo: gráfica de la ficha técnica Pedrollo, 60 Hz. Tolerancia según ISO 9906 grado 3B.' }; }
+    // Sin gráfica (un motor no tiene curvas de caudal y altura): el corte ilustrativo, que enseña la profundidad de trabajo.
+    const corte = d.aplicacion?.find(x => x.tipo === 'alta');
+    if (n.startsWith('límites') && corte) { return { imagen: { img: corte.img, clase: 'escena', alt: corte.pie + ' · ' + serie }, nota: 'Corte ilustrativo, sin escala.' }; }
+    if (n.startsWith('modelos') && d.pestanas?.modelos) { return { modelos: d.pestanas.modelos, nota: d.pestanas.modelos.nota ?? 'Longitud de la bomba sin motor, a escala, según la ficha técnica.' }; }
+    if (n.startsWith('constru')) { return { imagen: { img: d.img, clase: 'despiece', alt: 'Despiece de la ' + serie } }; }
+    return null;
+  }
+  /** Datos y aplicación tomados de la ficha PDF de la serie (`series-ficha.json`, escritos a mano y revisados contra la ficha). */
+  ficha = computed(() => (FICHAS as Record<string, Ficha>)[this.serie()] ?? null);
+  /** La tarjeta genérica «Todo lo demás está en la ficha» no se pinta: o hay datos reales (bloque de abajo) o no hay nada que decir. */
+  tiles = computed(() => (this.c()?.eng.tiles ?? []).filter(t => t.eyebrow !== 'Datos'));
+  /** Pieza resaltada: la misma al pasar por su tarjeta o por su recuadro en el despiece. */
+  pieza = linkedSignal<string, string | null>({ source: () => this.serie(), computation: () => null });
+  nombresPiezas = computed(() => (this.despiece()?.piezas ?? []).map(p => p.nombre.toLowerCase()).join(', '));
+  piezaDe(nombre: string) { const n = nombre.trim().toLowerCase(); return this.despiece()?.piezas.find(p => p.nombre.toLowerCase() === n) ?? null; }
   private api = inject(StorefrontApi);
   /** Modelos de la serie desde la API de tienda (bala F1); el resto de la página sigue del manifiesto local. */
   productsRes = this.api.products(() => ({ serie: this.serie(), orden: 'precio-asc', size: 100 }));

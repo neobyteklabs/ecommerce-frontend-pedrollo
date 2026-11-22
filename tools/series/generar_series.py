@@ -18,6 +18,15 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 WEB = json.load(open(os.path.join(HERE, 'datos', 'pedrollo-web-series.json')))
 CAT = json.load(open(os.path.join(HERE, 'datos', 'series-catalogo.json')))
 FUENTE = 'Datos técnicos de la serie: pedrollo.com.mx, consultados el 10 de noviembre de 2026.'
+FUENTE_FICHA = 'Datos técnicos de la serie: ficha técnica Pedrollo 60 Hz (México); lo que la ficha no trae, de pedrollo.com.mx.'
+# La ficha PDF manda: lo que dice distinto de la web, por serie del catálogo (ver el archivo).
+FICHA = {k: v for k, v in json.load(open(os.path.join(HERE, 'datos', 'ficha-correcciones.json'), encoding='utf-8')).items() if k != '_'}
+
+
+def corrige(pares, cambios):
+    """Aplica las correcciones de la ficha a una tabla [clave, valor]: sustituye, quita (None) o agrega al final."""
+    out = [[k, cambios[k]] if k in cambios else [k, v] for k, v in pares if not (k in cambios and cambios[k] is None)]
+    return out + [[k, v] for k, v in cambios.items() if v is not None and k not in {p[0] for p in pares}]
 
 CORTO = {'Altura manométrica': 'Altura', 'Altura manométrica de aspiración': 'Aspiración', 'Altura de aspiración manométrica': 'Aspiración',
          'Temperatura del líquido': 'Líquido', 'Temperatura ambiente': 'Ambiente', 'Presión máxima de trabajo': 'Presión máx.',
@@ -60,6 +69,10 @@ def hp_txt(hp):
 def genera(slug, c):
     serie, n = c['serie'], c['n']; webs = c['web']
     tec = fusiona(webs, 'tecnicas') if webs else []; con = fusiona(webs, 'constructivas') if webs else []
+    ficha = FICHA.get(slug, {}); tec = corrige(tec, ficha.get('tecnicas', {})); con = corrige(con, ficha.get('constructivas', {}))
+    # «Derlin» es una errata de la web: el material es Delrin®.
+    tec = [[k, v.replace('Derlin', 'Delrin')] for k, v in tec]; con = [[k, v.replace('Derlin', 'Delrin')] for k, v in con]
+    fn = 'Ficha técnica Pedrollo 60 Hz' if ficha.get('tecnicas') else 'pedrollo.com.mx'
     tipo = (WEB[webs[0]]['tipo'] if webs else '') or c['subtipo'].capitalize().replace('pedrollo', 'Pedrollo')
     if len(tipo) > 70: tipo = c['familia'].capitalize()
     modelos = f'{n} modelo' + ('' if n == 1 else 's'); hp = hp_txt(c['hp'])
@@ -80,15 +93,14 @@ def genera(slug, c):
                  'text': f'La serie {serie} tiene {modelos} en el catálogo BSV' + (f', de {hp}' if hp else '') + '. Abajo puedes compararlos y abrir la ficha de cada uno.'})
 
     stats = []
-    if caudal: stats.append({'pre': 'Caudal', 'big': re.sub(r'\s*\(.*\)', '', caudal).replace('hasta ', ''), 'post': 'según modelo', 'fn': 'pedrollo.com.mx'})
-    if altura: stats.append({'pre': 'Altura', 'big': re.sub(r'\s*\(.*\)', '', altura).replace('hasta ', ''), 'post': 'según modelo', 'fn': 'pedrollo.com.mx'})
+    if caudal: stats.append({'pre': 'Caudal', 'big': re.sub(r'\s*\(.*\)', '', caudal).replace('hasta ', ''), 'post': 'según modelo', 'fn': fn})
+    if altura: stats.append({'pre': 'Altura', 'big': re.sub(r'\s*\(.*\)', '', altura).replace('hasta ', ''), 'post': 'según modelo', 'fn': fn})
     if hp: stats.append({'pre': 'Potencias' if '–' in hp else 'Potencia', 'big': hp, 'post': modelos, 'fn': 'Lista de precios Pedrollo'})
     stats = [s for s in stats if len(s['big']) <= 22]
     perf = {'head': f'Lo que entrega la serie {serie}.', 'lead': 'Valores máximos de la serie; el punto de trabajo de cada modelo está en su ficha técnica.', 'stats': stats if len(stats) >= 2 else []}
 
     tonos = [None, 'ivory', 'light', None, 'light', 'ivory']
     tiles = [{'w': 2, **({'tone': tonos[i % 6]} if tonos[i % 6] else {}), 'eyebrow': k, 'title': v if len(v) <= 48 else v[:45].rstrip() + '…', 'text': f'{k} de la serie {serie}.'} for i, (k, v) in enumerate(con[:6])]
-    if tiles: tiles.append({'w': 6, 'tone': 'light', 'eyebrow': 'Datos', 'title': 'Todo lo demás está en la ficha.', 'text': 'Curvas, consumos, dimensiones y pesos, modelo por modelo, en la ficha técnica de cada producto.'})
     eng = {'head': 'De qué está hecha.', 'lead': 'Materiales de construcción de la serie.', 'tiles': tiles}
 
     filas = tec + con or [['Modelos en catálogo', str(n)], ['Familia', c['familia'].capitalize()]] + ([['Potencia', hp]] if hp else [])
@@ -96,7 +108,7 @@ def genera(slug, c):
     return {'slug': slug, 'name': f'Serie {serie}', 'family': c['familia'], 'kicker': f'Serie {serie} · {tipo}', 'headline': [f'Serie {serie}.', tipo.rstrip('.') + '.'],
             'sub': sub, 'buyId': c['modelos'][0], 'highlights': highlights, 'tabs': tabs, 'perf': perf, 'eng': eng,
             'compare': {'head': f'¿Cuál {serie} es para ti?', 'lead': 'Todos los modelos de la serie con precio. La disponibilidad la confirma BSV.', 'models': c['modelos'][:3]},
-            'specs': [filas[:mitad], filas[mitad:]], 'source': FUENTE if webs else 'Datos de la lista de precios Pedrollo vigente.'}
+            'specs': [filas[:mitad], filas[mitad:]], 'source': (FUENTE_FICHA if ficha else FUENTE) if webs else 'Datos de la lista de precios Pedrollo vigente.'}
 
 
 def main():

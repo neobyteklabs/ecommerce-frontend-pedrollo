@@ -1,0 +1,67 @@
+{
+ "_": "La ficha técnica PDF de 60 Hz (México) manda sobre pedrollo.com.mx. Aquí va, por serie del catálogo, lo que la ficha dice distinto: clave → valor (null quita la fila). Lo aplica generar_series.py.",
+ "3sr": {
+  "tecnicas": {
+   "Caudal": "hasta 140 l/min (8.4 m³/h)",
+   "Altura manométrica": "hasta 246 m",
+   "Temperatura del líquido": "hasta +40 °C",
+   "Contenido máximo de arena": "150 g/m³",
+   "Profundidad máxima de funcionamiento bajo el nivel del agua": "70 m"
+  },
+  "constructivas": {
+   "Rodetes": "Delrin® (3SR 1, 2 y 4) · Noryl™ (3SR 5)"
+  }
+ },
+ "4block": {
+  "tecnicas": {
+   "Caudal": "hasta 225 l/min (13.5 m³/h)",
+   "Altura manométrica": "hasta 124 m"
+  }
+ },
+ "4sr": {
+  "tecnicas": {
+   "Caudal": "hasta 450 l/min (27 m³/h)",
+   "Altura manométrica": "hasta 238 m",
+   "Temperatura del líquido": "hasta +40 °C",
+   "Contenido máximo de arena": null,
+   "Profundidad máxima de funcionamiento bajo el nivel del agua": "200 m"
+  },
+  "constructivas": {
+   "Rodetes": "Delrin® en 4SR-S · Noryl™ en 4SR-N"
+  }
+ },
+ "4sr-n": {
+  "tecnicas": {
+   "Caudal": "hasta 550 l/min (33 m³/h)",
+   "Altura manométrica": "hasta 263 m",
+   "Temperatura del líquido": "hasta +40 °C",
+   "Contenido máximo de arena": "150 g/m³",
+   "Profundidad máxima de funcionamiento bajo el nivel del agua": "200 m"
+  },
+  "constructivas": {
+   "Rodetes": "Noryl™"
+  }
+ },
+ "4sr-s": {
+  "tecnicas": {
+   "Caudal": "hasta 240 l/min (14.4 m³/h)",
+   "Altura manométrica": "hasta 447 m",
+   "Temperatura del líquido": "hasta +40 °C",
+   "Contenido máximo de arena": "200 g/m³",
+   "Profundidad máxima de funcionamiento bajo el nivel del agua": "200 m"
+  },
+  "constructivas": {
+   "Rodetes": "Delrin®"
+  }
+ },
+ "p-1000": {
+  "constructivas": {
+   "Camisa": "Acero inoxidable"
+  }
+ },
+ "p-600": {
+  "tecnicas": {
+   "Temperatura del líquido": "hasta +30 °C (hasta +50 °C con bobinado PE2+PA)"
+  }
+ }
+}
