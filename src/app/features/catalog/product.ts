@@ -11,6 +11,8 @@ import { Icon, ImgSlot, ProductCard, Price, Qty, Alert, QuoteForm, PdfModal } fr
 import { Reveal } from '../../shared/directives/motion';
 import { SpecRow, readableDescription, specSummary, specsFromDescription } from '../../core/specs';
 import { Seo, productJsonLd } from '../../core/seo';
+import { POLITICA } from '../../core/legal';
+import { Analytics } from '../../core/analytics';
 import { StorefrontApi, GallerySection, StoreDocument } from '../../core/api/storefront-api';
 import { cardFromProduct, cardFromSummary, productFromApi } from '../../core/api/storefront-view';
 
@@ -37,7 +39,8 @@ import { NotFound } from '../errors/not-found';
   @if (products.reviewMode()) { <bsv-alert kind="info" title="Modo revisión activo" style="margin-bottom:16px">Se muestran recursos pendientes de aprobación con etiqueta. Público no los ve. <a href="?revision=0">Salir</a></bsv-alert> }
   <div class="pdp">
     <div class="gallery" data-component="Gallery">
-      <div class="gallery-tabs" role="tablist" data-component="GalleryTabs">@for (t of galleryTabs(); track t.id) { <button role="tab" type="button" [attr.aria-selected]="t.id === gtab()" [disabled]="!t.items.length && !docsDe(t.id).length" (click)="gtab.set(t.id); thumb.set(0)">{{ t.name }}@if (t.pending) { <span class="badge badge-warning no-dot" style="margin-left:6px">en revisión</span> }</button> }</div>
+      <!-- F7: una pestaña sin contenido no se pinta (antes salía desactivada y la ficha parecía a medias); con una sola, sobra la barra. -->
+      @if (pestanas().length > 1) { <div class="gallery-tabs" role="tablist" data-component="GalleryTabs">@for (t of pestanas(); track t.id) { <button role="tab" type="button" [attr.aria-selected]="t.id === gtab()" (click)="gtab.set(t.id); thumb.set(0)">{{ t.name }}@if (t.pending) { <span class="badge badge-warning no-dot" style="margin-left:6px">en revisión</span> }</button> }</div> }
       @let items = currentItems();
       @if (items[thumb()]; as cur) {
         <bsv-img-slot cls="main" [slot]="cur.slot" [src]="cur.src" [product]="cur.kind === 'catalog'" [scene]="cur.kind === 'scene'" [class.technical]="cur.kind === 'technical'" [eager]="true" [alt]="cur.alt" />
@@ -82,7 +85,14 @@ import { NotFound } from '../errors/not-found';
           <button class="btn btn-primary btn-lg btn-block" type="button" (click)="quoting.set(true)"><bsv-icon name="mail" style="--icon:20px" /> Cotizar {{ p.model }}</button>
         }
         <a class="btn btn-ghost btn-block" [href]="'https://wa.me/525610631274?text=Hola, quiero cotizar ' + p.model"><bsv-icon name="phone" style="--icon:20px" /> ¿Compra por volumen? Habla con un asesor</a>
-        <ul class="small muted" style="margin:0;padding-left:18px;display:grid;gap:4px"><li>Garantía de fábrica Pedrollo</li><li>Factura CFDI 4.0 con el número de tu pedido</li><li>Envío asegurado a todo México</li></ul>
+        <!-- F9: por qué comprar aquí, junto al botón. Cada línea sale de lo que la tienda ya cumple (POLITICA y términos); nada prometido de más. -->
+        <ul class="confianza" data-component="Confianza">
+          <li><bsv-icon name="shield" /><span><strong>Garantía de fábrica Pedrollo</strong><span>Somos distribuidor autorizado y te apoyamos a tramitarla.</span></span></li>
+          <li><bsv-icon name="lock" /><span><strong>Pago seguro con {{ brand.vendedor.pasarela }}</strong><span>No vemos ni guardamos los datos de tu tarjeta.</span></span></li>
+          <li><bsv-icon name="receipt" /><span><strong>Factura CFDI 4.0</strong><span>La pides con tu número de pedido.</span></span></li>
+          <li><bsv-icon name="rotate" /><span><strong>{{ politica.devolucion.plazoDias }} días para devolver</strong><span>Equipo sin instalar y en su empaque. <a routerLink="/terminos" fragment="devoluciones">Ver condiciones</a></span></span></li>
+          <li><bsv-icon name="truck" /><span><strong>Envío asegurado a todo México</strong><span>Costo y tiempo de entrega, antes de pagar.</span></span></li>
+        </ul>
       </div>
     </div>
   </div>
@@ -99,7 +109,7 @@ import { NotFound } from '../errors/not-found';
           <tr><th scope="row">Modelo</th><td class="mono">{{ p.model }}</td></tr>
           <tr><th scope="row">Serie</th><td>{{ p.serieName }}</td></tr>
           @for (r of specs(); track r.id) { <tr [attr.data-spec]="r.id"><th scope="row">{{ r.label }}</th><td>{{ r.value }}</td></tr> }
-          @if (p.validated && cutsOk()) { <tr><th scope="row">Curvas y tablas</th><td>Pestañas "Curvas de rendimiento" y "Ficha técnica" (página {{ p.cuts?.pdf_pagina_curva }} del PDF)</td></tr> }
+          @if (p.validated && cutsOk() && pestanas().length > 1) { <tr><th scope="row">Curvas y tablas</th><td>Pestañas "Curvas de rendimiento" y "Ficha técnica" (página {{ p.cuts?.pdf_pagina_curva }} del PDF)</td></tr> }
         </tbody></table>
         @if (!p.validated && products.reviewMode()) { <bsv-alert kind="warning" title="Especificaciones pendientes">{{ p.nota || 'Modelo no localizado en la ficha técnica 60 Hz del banco.' }}</bsv-alert> }
         @if (p.nota && p.validated) { <p class="small muted" style="margin-top:8px">{{ p.nota }}</p> }
@@ -207,6 +217,8 @@ export class ProductPage {
       { id: 'ficha', name: 'Ficha técnica', items: ficha, pending: ok && pend },
     ];
   });
+  /** Las pestañas que se pintan: «Fotografía» siempre; las demás, solo con imágenes o documentos (en modo revisión, todas). */
+  pestanas = computed(() => this.galleryTabs().filter(t => t.id === 'foto' || t.items.length > 0 || this.docsDe(t.id).length > 0 || this.products.reviewMode()));
   /** Bala 12: a qué pestaña de la ficha pertenece cada tipo de documento. */
   private static TAB: Record<string, string> = { curvas: 'curvas', despiece: 'componentes' };
   /** Los documentos del producto que corresponden a la pestaña activa (curvas → Curvas, despiece → Componentes, el resto → Ficha técnica). */
@@ -219,7 +231,7 @@ export class ProductPage {
   currentItems = computed(() => this.galleryTabs().find(t => t.id === this.gtab())?.items ?? []);
   emptyTabLabel = computed(() => { const c = this.p()?.cuts; const lote = (this.series()?.tecnico.revision ?? []).length > 0; return (c && !c.aprobado) || lote ? (this.products.reviewMode() ? 'sin vista preliminar en el lote para esta pestaña' : 'recurso técnico en revisión · pendiente de aprobación') : 'recurso técnico pendiente'; });
 
-  qty = signal(1); adding = signal(false);
+  qty = signal(1); adding = signal(false); politica = POLITICA; private analytics = inject(Analytics);
   mxn = mxn; availLabel = availLabel; specLine = specLine;
   private title = inject(Title);
   /** La descripción del catálogo de este modelo (llega con el precio). */
@@ -259,10 +271,10 @@ export class ProductPage {
     const foto = this.galleryTabs().find(t => t.id === 'foto')?.items.find(i => !!i.src)?.src ?? null;
     const path = `/producto/${p.id}`;
     this.seo.set({ path, description, image: foto, type: 'product',
-      jsonLd: productJsonLd({ path, model: p.model, name: p.name, description, image: foto, price: precio, inStock: enExistencia, seller: this.brand.vendedor.nombreComercial }) });
+      jsonLd: productJsonLd({ path, model: p.model, name: p.name, description, image: foto, price: precio, inStock: enExistencia, seller: this.brand.vendedor.nombreComercial, returnDays: POLITICA.devolucion.plazoDias }) });
   });
   add() { this.adding.set(true); setTimeout(() => { this.adding.set(false); const p = this.p(); if (!p) { return; }
     // El aviso dice lo que pasó de verdad: antes anunciaba «agregado» aunque el carrito hubiera rechazado la línea.
-    if (this.cart.add(this.id(), this.qty(), this.price(), this.primeraFoto(), { model: p.model, name: p.name })) { this.toast.show(p.model + ' agregado al carrito', 'success', { href: '/carrito', label: 'Ver carrito' }); }
+    if (this.cart.add(this.id(), this.qty(), this.price(), this.primeraFoto(), { model: p.model, name: p.name })) { this.toast.show(p.model + ' agregado al carrito', 'success', { href: '/carrito', label: 'Ver carrito' }); this.analytics.addToCart({ id: this.id(), model: p.model, price: this.price(), quantity: this.qty() }); }
     else { this.toast.show('No pudimos agregar ' + p.model + ' al carrito. Intenta de nuevo.', 'danger'); } }, 600); }
 }

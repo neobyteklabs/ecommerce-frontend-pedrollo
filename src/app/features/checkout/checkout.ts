@@ -11,6 +11,7 @@ import { BRAND } from '../../core/brand';
 import { Icon, Stepper, Alert } from '../../shared/ui';
 import { PayProgress } from './pay-progress';
 import { rememberPayUrl } from './pay-url';
+import { Analytics } from '../../core/analytics';
 import type { Stripe, StripeElements } from '@stripe/stripe-js';
 
 const ESTADOS = ['Aguascalientes', 'Baja California', 'Baja California Sur', 'Campeche', 'Chiapas', 'Chihuahua', 'Ciudad de México', 'Coahuila', 'Colima', 'Durango', 'Estado de México', 'Guanajuato', 'Guerrero', 'Hidalgo', 'Jalisco', 'Michoacán', 'Morelos', 'Nayarit', 'Nuevo León', 'Oaxaca', 'Puebla', 'Querétaro', 'Quintana Roo', 'San Luis Potosí', 'Sinaloa', 'Sonora', 'Tabasco', 'Tamaulipas', 'Tlaxcala', 'Veracruz', 'Yucatán', 'Zacatecas'];
@@ -127,7 +128,7 @@ const EMPTY: Form = { nombre: '', correo: '', telefono: '', empresa: '', cp: '',
 })
 export class Checkout {
   step = input(1, { transform: (v: unknown) => Number(v) || 1 });
-  cart = inject(CartService); products = inject(ProductService); private api = inject(StorefrontApi); private router = inject(Router);
+  cart = inject(CartService); products = inject(ProductService); private api = inject(StorefrontApi); private router = inject(Router); private analytics = inject(Analytics);
   private browser = isPlatformBrowser(inject(PLATFORM_ID));
   paymentEl = viewChild<ElementRef<HTMLDivElement>>('paymentEl');
   mpEl = viewChild<ElementRef<HTMLDivElement>>('mpEl'); mpReady = signal(false); private unmountMp: (() => void) | null = null; private mpMounting = false;
@@ -147,6 +148,8 @@ export class Checkout {
     afterNextRender(() => {
       // Pago por transferencia: solo se ofrece si la tienda lo configuró en el portal. Si la consulta falla, queda el enlace a WhatsApp.
       this.api.transferAvailability().then(a => this.transferOk.set(a.disponible)).catch(() => this.transferOk.set(false));
+      // Medición (F14): quien llega al pago con carrito; una vez por visita a esta página.
+      if (this.step() === 1 && this.cart.checkoutLines().length) { this.analytics.beginCheckout(this.cart.checkoutLines().map(l => ({ id: l.id, model: l.id, price: l.priceAtAdd, quantity: l.qty })), this.cart.totalWithCoupon()); }
       if (this.step() === 2) {
         if (!this.valid()) { this.router.navigate(['/checkout'], { queryParams: { step: 1 } }); return; }
         if (this.f.cp && this.cart.cp() !== this.f.cp) this.cart.cp.set(this.f.cp);

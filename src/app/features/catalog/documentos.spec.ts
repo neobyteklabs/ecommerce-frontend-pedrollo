@@ -52,9 +52,17 @@ describe('Ficha · documentos PDF (bala 12)', () => {
     expect(el.querySelector('[data-component=PdfModal]')).toBeNull();
   });
 
-  it('sin documentos no se pinta nada, en ninguna pestaña', async () => {
-    const { el, f } = await ficha([]);
-    for (const n of ['Fotografía', 'Curvas de rendimiento', 'Componentes', 'Ficha técnica']) { await abrir(f, el, n); expect(el.querySelector('[data-component=Documentos]'), n).toBeNull(); }
+  it('sin documentos ni imágenes técnicas no hay pestañas vacías: ni la barra ni la lista de documentos se pintan (F7)', async () => {
+    const { el } = await ficha([]);
+    expect(el.querySelector('[data-component=GalleryTabs]')).toBeNull();
+    expect(el.querySelector('[data-component=Documentos]')).toBeNull();
+  });
+
+  it('con documentos solo en una sección, salen «Fotografía» y esa pestaña; las vacías no (F7)', async () => {
+    const { el } = await ficha(DOCS.filter(d => d.tipo === 'curvas'));
+    const nombres = Array.from(el.querySelectorAll('[data-component=GalleryTabs] button')).map(b => b.textContent!.trim());
+    expect(nombres).toEqual(['Fotografía', 'Curvas de rendimiento']);
+    expect(el.querySelector('[data-component=GalleryTabs] button[disabled]')).toBeNull();
   });
 
   it('el peso se muestra en KB hasta 1 MB y en MB después', () => {

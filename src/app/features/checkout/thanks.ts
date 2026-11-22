@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { StorefrontApi, OrderView } from '../../core/api/storefront-api';
 import { mxn } from '../../core/products';
 import { Icon } from '../../shared/ui';
+import { Analytics } from '../../core/analytics';
 
 /** `/pedido/:folio/gracias?c=` (bala 5): confirmación con el número de pedido real y el enlace al seguimiento. */
 @Component({
@@ -30,7 +31,9 @@ import { Icon } from '../../shared/ui';
 })
 export class Thanks {
   folio = input(''); c = input('');
-  private api = inject(StorefrontApi); mxn = mxn;
+  private api = inject(StorefrontApi); private analytics = inject(Analytics); mxn = mxn;
   order = signal<OrderView | null>(null); missing = signal(false);
-  constructor() { afterNextRender(async () => { try { this.order.set(await this.api.order(this.folio(), this.c())); } catch { this.missing.set(true); } }); }
+  constructor() { afterNextRender(async () => { try { const o = await this.api.order(this.folio(), this.c()); this.order.set(o);
+    // Solo un pedido pagado cuenta como compra; importes y modelos, sin datos de la persona.
+    if (o.estado === 'pagado') { this.analytics.purchase(o.folio, o.total, o.renglones.map(r => ({ id: r.modelo, model: r.modelo, price: r.precioUnitario, quantity: r.cantidad }))); } } catch { this.missing.set(true); } }); }
 }

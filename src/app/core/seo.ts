@@ -76,13 +76,16 @@ export class Seo {
 }
 
 /** Datos estructurados de una ficha (schema.org/Product). Sin precio no se anuncia oferta: Google rechaza una oferta sin él. */
-export function productJsonLd(p: { path: string; model: string; name: string; description: string; image?: string | null; price: number | null; inStock: boolean; seller: string }): object {
+export function productJsonLd(p: { path: string; model: string; name: string; description: string; image?: string | null; price: number | null; inStock: boolean; seller: string; returnDays?: number }): object {
   return {
     '@context': 'https://schema.org', '@type': 'Product', name: `Pedrollo ${p.model}`, description: clip(p.description, 300), sku: p.model, mpn: p.model,
     brand: { '@type': 'Brand', name: 'Pedrollo' }, category: p.name, ...(p.image ? { image: [absolute(p.image)] } : {}),
     ...(p.price != null ? { offers: { '@type': 'Offer', url: SITE + p.path, priceCurrency: 'MXN', price: p.price.toFixed(2),
       availability: p.inStock ? 'https://schema.org/InStock' : 'https://schema.org/BackOrder', itemCondition: 'https://schema.org/NewCondition',
-      seller: { '@type': 'Organization', name: p.seller } } } : {}),
+      seller: { '@type': 'Organization', name: p.seller },
+      // F12: la política de devolución de los términos (plazo desde la entrega, por paquetería, el regreso lo paga quien compra).
+      ...(p.returnDays ? { hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'MX', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: p.returnDays, returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility' } } : {}) } } : {}),
   };
 }
 

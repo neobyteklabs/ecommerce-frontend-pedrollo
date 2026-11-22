@@ -273,7 +273,9 @@ setInterval(() => { const now = Date.now(); for (const k of Object.keys(RATE)) i
 const STRIPE_PUBLISHABLE_KEY = process.env['STRIPE_PUBLISHABLE_KEY'] ?? '';
 /** Bala 13: la clave pública de Mercado Pago (`MP_PUBLIC_KEY`) tampoco es secreta; la usa el formulario de tarjeta en el navegador. */
 const MP_PUBLIC_KEY = process.env['MP_PUBLIC_KEY'] ?? '';
-app.get('/__config', async (_req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json({ stripePublishableKey: STRIPE_PUBLISHABLE_KEY, mpPublicKey: MP_PUBLIC_KEY, googleClientId: await googleClientIdNow() }); });
+/** Medición (F14): identificadores públicos de Google Analytics 4 y Google Ads. Vacíos = la tienda no carga nada de Google. */
+const GA4_ID = process.env['GA4_ID'] ?? '', GOOGLE_ADS_ID = process.env['GOOGLE_ADS_ID'] ?? '', GOOGLE_ADS_COMPRA = process.env['GOOGLE_ADS_COMPRA'] ?? '';
+app.get('/__config', async (_req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json({ stripePublishableKey: STRIPE_PUBLISHABLE_KEY, mpPublicKey: MP_PUBLIC_KEY, googleClientId: await googleClientIdNow(), ga4Id: GA4_ID, adsId: GOOGLE_ADS_ID, adsCompraLabel: GOOGLE_ADS_COMPRA }); });
 /** Las dos escrituras que pueden traer un archivo en base64: la solicitud de factura (constancia de situación fiscal, PDF de hasta 4 MB ≈ 5.4 MB)
  *  y el comprobante de una transferencia (PDF o imagen de hasta 8 MB ≈ 10.7 MB). */
 const INVOICE_RE = /^\/api\/tienda\/v1\/seguimiento\/[^/]+\/factura$/;

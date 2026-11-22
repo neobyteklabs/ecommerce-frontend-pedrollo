@@ -388,3 +388,11 @@ body{overflow-x:clip}
 .is-bleed .series-rail-dots button{pointer-events:auto;background:rgba(255,255,255,.35)}
 .is-bleed .series-rail-dots button.is-on{background:#fff}
 @media (max-width:599px){.is-bleed .series-card{height:auto;aspect-ratio:4/5}.is-bleed .series-rail-dots{bottom:10px}}
+
+/* F9 · bloque de confianza junto al botón de compra */
+.confianza{list-style:none;margin:0;padding:var(--space-4) 0 0;border-top:1px solid var(--color-border);display:grid;gap:var(--space-3)}
+.confianza li{display:flex;gap:var(--space-3);align-items:flex-start}
+.confianza svg{width:22px;height:22px;flex:none;margin-top:2px;color:var(--color-gold)}
+.confianza li>span{display:grid;gap:2px;font-size:var(--text-sm);line-height:1.35}
+.confianza li>span>span{color:var(--color-text-muted)}
+.confianza a{text-decoration:underline}

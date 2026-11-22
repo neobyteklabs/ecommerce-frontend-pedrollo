@@ -43,6 +43,10 @@ describe('Seo', () => {
     const base = { path: '/producto/x', model: 'X', name: 'Serie X', description: 'd', seller: 'BSV' };
     expect(productJsonLd({ ...base, price: null, inStock: false })).not.toHaveProperty('offers');
     expect((productJsonLd({ ...base, price: 10, inStock: false }) as { offers: { availability: string } }).offers.availability).toBe('https://schema.org/BackOrder');
+    // F12: la política de devolución viaja en la oferta, con el plazo de los términos; sin plazo, no se declara.
+    const conPlazo = productJsonLd({ ...base, price: 10, inStock: true, returnDays: 30 }) as { offers: { hasMerchantReturnPolicy: Record<string, unknown> } };
+    expect(conPlazo.offers.hasMerchantReturnPolicy).toMatchObject({ '@type': 'MerchantReturnPolicy', applicableCountry: 'MX', merchantReturnDays: 30, returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility' });
+    expect((productJsonLd({ ...base, price: 10, inStock: true }) as { offers: object }).offers).not.toHaveProperty('hasMerchantReturnPolicy');
     const largo = clip('palabra '.repeat(60));
     expect(largo.length).toBeLessThanOrEqual(160); expect(largo.endsWith('palabra…')).toBe(true);
   });
