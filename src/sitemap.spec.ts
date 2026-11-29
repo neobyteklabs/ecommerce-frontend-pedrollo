@@ -37,4 +37,10 @@ describe('robots y sitemap', () => {
     expect(xml).toContain('<loc>https://pedrollobombas.com/producto/pk-60</loc>');
     expect(xml.match(/<url>/g)?.length).toBe(11);
   });
+  it('no anuncia una familia ni una serie que la tienda no tiene (familia mal capturada en el catálogo)', async () => {
+    const page = { totalPages: 1, content: [{ slug: 'pk-60', familySlug: 'perifericas', seriesSlug: 'pk' }, { slug: 'ep15-pkm80', familySlug: 'ep15-pkm80', seriesSlug: 'fantasma' }] };
+    const paths = await sitemapPaths(async () => page, 50, { familia: f => f === 'perifericas', serie: s => s === 'pk' });
+    expect(paths.filter(p => p.startsWith('/categoria/') || p.startsWith('/serie/'))).toEqual(['/categoria/perifericas', '/serie/pk']);
+    expect(paths).toContain('/producto/ep15-pkm80');
+  });
 });

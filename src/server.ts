@@ -11,6 +11,7 @@ import { legacyAnswer } from './legacy-redirects';
 import { LookupGuard } from './lookup-guard';
 import { feedItems, feedXml, FeedPage } from './merchant-feed';
 import { imageFor } from './app/core/images';
+import { SERIES, familyBySlug } from './app/core/catalog';
 import { robotsTxt, sitemapPaths, sitemapXml, SitemapPage, wwwRedirect } from './sitemap';
 import { buyerOf, clearedCookie, looksLikeSession, readSessionCookie, sessionCookie } from './account-proxy';
 
@@ -89,7 +90,7 @@ app.get('/sitemap.xml', async (_req, res) => {
   try {
     if (!sitemapCache || Date.now() - sitemapCache.at > 3_600_000) {
       const page = listingPage;
-      sitemapCache = { at: Date.now(), xml: sitemapXml('https://' + CANONICAL_HOST, await sitemapPaths(page)) };
+      sitemapCache = { at: Date.now(), xml: sitemapXml('https://' + CANONICAL_HOST, await sitemapPaths(page, 50, { familia: f => !!familyBySlug(f), serie: x => !!SERIES[x] })) };
     }
     res.type('application/xml').setHeader('Cache-Control', 'public, max-age=3600'); res.send(sitemapCache.xml);
   } catch { res.status(503).setHeader('Cache-Control', 'no-store').setHeader('Retry-After', '300'); res.end(); }

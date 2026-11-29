@@ -6,7 +6,7 @@ import { seriesBySlug } from '../../core/resources';
 import { CartService } from '../../core/cart';
 import { ToastService } from '../../core/toast';
 import { BRAND } from '../../core/brand';
-import { SERIES } from '../../core/catalog';
+import { SERIES, familyBySlug } from '../../core/catalog';
 import { Icon, ImgSlot, ProductCard, Price, Qty, Alert, QuoteForm, PdfModal } from '../../shared/ui';
 import { Reveal } from '../../shared/directives/motion';
 import { SpecRow, readableDescription, specSummary, specsFromDescription } from '../../core/specs';
@@ -35,7 +35,7 @@ import { NotFound } from '../errors/not-found';
     @if (apiDown()) { <section class="section"><bsv-alert kind="warning" title="No pudimos cargar este producto">La tienda no respondió. Intenta de nuevo en un momento.</bsv-alert></section> }
     @else { <bsv-not-found titulo="No encontramos ese producto" detalle="Puede que el modelo ya no esté publicado o que la dirección esté mal escrita. Búscalo por modelo o recorre el catálogo." /> }
   } @else {
-  <nav aria-label="Migas de pan"><ol class="breadcrumb" data-component="Breadcrumb"><li><a routerLink="/">Inicio</a></li><li><a [routerLink]="['/categoria', p.family]">{{ p.familyName }}</a></li><li><a [routerLink]="['/serie', p.serie]">Serie {{ p.serieName }}</a></li><li aria-current="page">{{ p.model }}</li></ol></nav>
+  <nav aria-label="Migas de pan"><ol class="breadcrumb" data-component="Breadcrumb"><li><a routerLink="/">Inicio</a></li>@if (familiaConocida()) { <li><a [routerLink]="['/categoria', p.family]">{{ p.familyName }}</a></li> } @else { <li><a routerLink="/catalogo">Catálogo</a></li> }<li><a [routerLink]="['/serie', p.serie]">Serie {{ p.serieName }}</a></li><li aria-current="page">{{ p.model }}</li></ol></nav>
   @if (products.reviewMode()) { <bsv-alert kind="info" title="Modo revisión activo" style="margin-bottom:16px">Se muestran recursos pendientes de aprobación con etiqueta. Público no los ve. <a href="?revision=0">Salir</a></bsv-alert> }
   <div class="pdp">
     <div class="gallery" data-component="Gallery">
@@ -226,6 +226,10 @@ export class ProductPage {
   docsDeLaPestana = computed<StoreDocument[]>(() => this.docsDe(this.gtab()));
   doc = signal<StoreDocument | null>(null);
   /** La imagen de tienda que representa al producto en el carrito: la primera de «foto» (la misma que la tarjeta). */
+  /** Un producto con la familia mal capturada no enlaza a una categoría que no existe (404): su miga de pan lleva al catálogo. */
+  familiaConocida = computed(() => !!familyBySlug(this.p()?.family ?? ''));
+  /** La miniatura del carrito: la imagen de tienda y, si no hay, la foto de la serie que muestra esta ficha. Se guarda en la línea porque
+   *  un producto publicado después de generar la lista local no tiene de dónde sacarla en el carrito. */
   private primeraFoto = () => (this.remote.hasValue() ? this.remote.value()?.imagenes ?? [] : []).find(i => (i.seccion ?? 'foto') === 'foto')?.url ?? null;
   peso = pesoLegible;
   currentItems = computed(() => this.galleryTabs().find(t => t.id === this.gtab())?.items ?? []);
@@ -275,6 +279,6 @@ export class ProductPage {
   });
   add() { this.adding.set(true); setTimeout(() => { this.adding.set(false); const p = this.p(); if (!p) { return; }
     // El aviso dice lo que pasó de verdad: antes anunciaba «agregado» aunque el carrito hubiera rechazado la línea.
-    if (this.cart.add(this.id(), this.qty(), this.price(), this.primeraFoto(), { model: p.model, name: p.name })) { this.toast.show(p.model + ' agregado al carrito', 'success', { href: '/carrito', label: 'Ver carrito' }); this.analytics.addToCart({ id: this.id(), model: p.model, price: this.price(), quantity: this.qty() }); }
+    if (this.cart.add(this.id(), this.qty(), this.price(), this.primeraFoto() ?? p.catalog, { model: p.model, name: p.name })) { this.toast.show(p.model + ' agregado al carrito', 'success', { href: '/carrito', label: 'Ver carrito' }); this.analytics.addToCart({ id: this.id(), model: p.model, price: this.price(), quantity: this.qty() }); }
     else { this.toast.show('No pudimos agregar ' + p.model + ' al carrito. Intenta de nuevo.', 'danger'); } }, 600); }
 }

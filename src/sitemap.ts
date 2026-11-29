@@ -21,8 +21,13 @@ export interface SitemapPage { content: SitemapProduct[]; totalPages: number }
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const SEGMENT = /^[a-z0-9][a-z0-9._-]*$/i;
 
-/** Las rutas indexables: páginas fijas, familias, series y productos publicados. `fetchPage` trae una página del listado de la tienda. */
-export async function sitemapPaths(fetchPage: (page: number) => Promise<SitemapPage>, maxPages = 50): Promise<string[]> {
+/**
+ * Las rutas indexables: páginas fijas, familias, series y productos publicados. `fetchPage` trae una página del listado de la tienda.
+ * `existe` dice si la tienda tiene página para esa familia o serie: un producto con la familia mal capturada en el catálogo no debe
+ * anunciar a los buscadores una categoría que responde 404.
+ */
+export async function sitemapPaths(fetchPage: (page: number) => Promise<SitemapPage>, maxPages = 50,
+                                   existe: { familia?: (slug: string) => boolean; serie?: (slug: string) => boolean } = {}): Promise<string[]> {
   const fijas = ['/', '/catalogo', '/contacto', '/terminos', '/privacidad'];
   const familias = new Set<string>(), series = new Set<string>(), productos = new Set<string>();
   for (let page = 0, total = 1; page < total && page < maxPages; page++) {
@@ -30,8 +35,8 @@ export async function sitemapPaths(fetchPage: (page: number) => Promise<SitemapP
     total = r.totalPages;
     for (const p of r.content) {
       if (SEGMENT.test(p.slug)) productos.add(p.slug);
-      if (p.familySlug && SEGMENT.test(p.familySlug)) familias.add(p.familySlug);
-      if (p.seriesSlug && SEGMENT.test(p.seriesSlug)) series.add(p.seriesSlug);
+      if (p.familySlug && SEGMENT.test(p.familySlug) && (existe.familia?.(p.familySlug) ?? true)) familias.add(p.familySlug);
+      if (p.seriesSlug && SEGMENT.test(p.seriesSlug) && (existe.serie?.(p.seriesSlug) ?? true)) series.add(p.seriesSlug);
     }
   }
   return [...fijas, ...[...familias].sort().map(f => '/categoria/' + f), ...[...series].sort().map(s => '/serie/' + s), ...[...productos].sort().map(p => '/producto/' + p)];
