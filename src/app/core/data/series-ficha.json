@@ -1037,5 +1037,64 @@
    "titulo": "La ficha, en datos."
   },
   "fuente": "Ficha técnica Pedrollo PX1000, 60 Hz."
+ },
+ "px-600": {
+  "aplicacion": {
+   "puntos": [
+    "Rebobinable; camisa en acero inoxidable y soportes superior e inferior en acero inoxidable AISI 304.",
+    "Rotor con eje en AISI 431 y cojinetes de grafito; suspensión tipo Mitchell.",
+    "Temperatura máxima del agua 30 °C; hasta 50 °C con bobinado PE2+PA.",
+    "Hasta 15 arranques por hora; variación de tensión admitida de ± 10 %.",
+    "Bajo pedido: arranque estrella-triángulo, sello mecánico, sensor de temperatura PT100 y construcción totalmente en acero inoxidable AISI 316, Dúplex o AISI 904."
+   ],
+   "texto": "Motor sumergible de 6″ para accionar bombas sumergibles de pozo en uso civil, agrícola e industrial. Se acopla debajo de la bomba, con acoplamiento NEMA, y trabaja sumergido junto con ella.",
+   "titulo": "Dónde trabaja."
+  },
+  "datos": {
+   "cifras": [
+    {
+     "k": "Potencia",
+     "n": "7.5 a 50 HP",
+     "v": "5.5 – 37 kW"
+    },
+    {
+     "k": "Tensión trifásica",
+     "n": "según modelo",
+     "v": "230 / 400 / 460 V"
+    },
+    {
+     "k": "Diámetro",
+     "n": "para pozos de 6″; acoplamiento NEMA",
+     "v": "145 mm"
+    },
+    {
+     "k": "Longitud",
+     "n": "según potencia",
+     "v": "671 – 1,341 mm"
+    },
+    {
+     "k": "Peso",
+     "n": "según potencia",
+     "v": "45 – 118 kg"
+    },
+    {
+     "k": "Carga axial",
+     "n": "hasta 15 kW · de 18.5 a 37 kW",
+     "v": "16,000 / 25,000 N"
+    },
+    {
+     "k": "Protección",
+     "n": "aislamiento clase F, factor de servicio 1.15",
+     "v": "IP 68"
+    },
+    {
+     "k": "Garantía",
+     "n": "condiciones generales de venta Pedrollo",
+     "v": "2 años"
+    }
+   ],
+   "titulo": "La ficha, en datos."
+  },
+  "fuente": "Ficha técnica Pedrollo PX600, 60 Hz."
  }
 }

@@ -2208,5 +2208,86 @@
     "nombre": "Base motor"
    }
   ]
+ },
+ "px-600": {
+  "alto": 861,
+  "ancho": 2137,
+  "aplicacion": [
+   {
+    "img": "media/series/px-600/despiece/serie-px-600-aplicacion-superficie.webp",
+    "pie": "En superficie: tubería, válvulas y tablero. Imagen ilustrativa.",
+    "tipo": "ancha"
+   },
+   {
+    "img": "media/series/px-600/despiece/serie-px-600-aplicacion-corte-ilustrativo.webp",
+    "pie": "Corte ilustrativo: la bomba trabaja sumergida en el pozo.",
+    "tipo": "alta"
+   }
+  ],
+  "img": "media/series/px-600/despiece/serie-px-600-despiece.webp",
+  "pestanas": {
+   "modelos": {
+    "alto": 1100,
+    "ancho": 1432,
+    "img": "media/series/px-600/despiece/serie-px-600-modelos-a-escala.webp",
+    "items": [
+     {
+      "mm": 671,
+      "nombre": "PX607"
+     },
+     {
+      "mm": 811,
+      "nombre": "PX615"
+     },
+     {
+      "mm": 1071,
+      "nombre": "PX630"
+     },
+     {
+      "mm": 1341,
+      "nombre": "PX650"
+     }
+    ],
+    "nota": "Longitud del motor, a escala, según la ficha técnica."
+   }
+  },
+  "piezas": [
+   {
+    "cajas": [
+     {
+      "h": 0.2276,
+      "w": 0.1647,
+      "x": 0.2251,
+      "y": 0.417
+     }
+    ],
+    "img": "media/series/px-600/despiece/serie-px-600-pieza-1-camisa.webp",
+    "nombre": "Camisa"
+   },
+   {
+    "cajas": [
+     {
+      "h": 0.23,
+      "w": 0.1137,
+      "x": 0.1029,
+      "y": 0.4158
+     }
+    ],
+    "img": "media/series/px-600/despiece/serie-px-600-pieza-2-soporte-superior.webp",
+    "nombre": "Soporte superior"
+   },
+   {
+    "cajas": [
+     {
+      "h": 0.223,
+      "w": 0.0721,
+      "x": 0.905,
+      "y": 0.4193
+     }
+    ],
+    "img": "media/series/px-600/despiece/serie-px-600-pieza-3-base-motor.webp",
+    "nombre": "Base motor"
+   }
+  ]
  }
 }

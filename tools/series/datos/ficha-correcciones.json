@@ -1,5 +1,5 @@
 {
- "_": "La ficha técnica PDF de 60 Hz (México) manda sobre pedrollo.com.mx. Aquí va, por serie del catálogo, lo que la ficha dice distinto: clave → valor (null quita la fila). Lo aplica generar_series.py.",
+ "_": "La ficha técnica PDF de 60 Hz (México) manda sobre pedrollo.com.mx. Aquí va, por serie del catálogo, lo que la ficha dice distinto: clave → valor (null quita la fila). «renombra» cambia el nombre de una fila (clave vieja → nueva) antes de aplicar lo demás. Lo aplica generar_series.py.",
  "3sr": {
   "tecnicas": {
    "Caudal": "hasta 140 l/min (8.4 m³/h)",
@@ -60,6 +60,14 @@
   }
  },
  "p-600": {
+  "tecnicas": {
+   "Temperatura del líquido": "hasta +30 °C (hasta +50 °C con bobinado PE2+PA)"
+  }
+ },
+ "px-600": {
+  "renombra": {
+   "Acero Inoxidable": "Soporte superior"
+  },
   "tecnicas": {
    "Temperatura del líquido": "hasta +30 °C (hasta +50 °C con bobinado PE2+PA)"
   }

@@ -69,7 +69,8 @@ def hp_txt(hp):
 def genera(slug, c):
     serie, n = c['serie'], c['n']; webs = c['web']
     tec = fusiona(webs, 'tecnicas') if webs else []; con = fusiona(webs, 'constructivas') if webs else []
-    ficha = FICHA.get(slug, {}); tec = corrige(tec, ficha.get('tecnicas', {})); con = corrige(con, ficha.get('constructivas', {}))
+    ficha = FICHA.get(slug, {}); ren = ficha.get('renombra', {})    # la web a veces trae el material donde va el nombre de la pieza
+    tec = corrige([[ren.get(k, k), v] for k, v in tec], ficha.get('tecnicas', {})); con = corrige([[ren.get(k, k), v] for k, v in con], ficha.get('constructivas', {}))
     # «Derlin» es una errata de la web: el material es Delrin®.
     tec = [[k, v.replace('Derlin', 'Delrin')] for k, v in tec]; con = [[k, v.replace('Derlin', 'Delrin')] for k, v in con]
     fn = 'Ficha técnica Pedrollo 60 Hz' if ficha.get('tecnicas') else 'pedrollo.com.mx'
