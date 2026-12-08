@@ -75,6 +75,14 @@ const listingPage = async (n: number): Promise<SitemapPage & FeedPage> => {
   if (!up.ok) throw new Error('listado ' + up.status);
   return await up.json() as SitemapPage & FeedPage;
 };
+/** Los artículos publicados del blog, para el sitemap. Si el back-office no responde, el mapa sale sin blog en vez de fallar. */
+const articleSlugs = async (): Promise<string[]> => {
+  try {
+    const up = await fetch(`${BACKOFFICE_URL}/api/tienda/v1/articulos`, { headers: { 'X-Store-Key': STORE_KEY, Accept: 'application/json' }, signal: AbortSignal.timeout(8000) });
+    const body = up.ok ? await up.json() as { slug?: unknown }[] : [];
+    return Array.isArray(body) ? body.map(a => a.slug).filter((s): s is string => typeof s === 'string') : [];
+  } catch { return []; }
+};
 /** Catálogo para Google Merchant Center (ver merchant-feed.ts): lo comprable hoy, con precio y foto. Una hora en memoria, como el sitemap. */
 let feedCache: { at: number; xml: string } | null = null;
 app.get('/feed/google.xml', async (_req, res) => {
@@ -91,7 +99,7 @@ app.get('/sitemap.xml', async (_req, res) => {
   try {
     if (!sitemapCache || Date.now() - sitemapCache.at > 3_600_000) {
       const page = listingPage;
-      sitemapCache = { at: Date.now(), xml: sitemapXml('https://' + CANONICAL_HOST, await sitemapPaths(page, 50, { familia: f => !!familyBySlug(f), serie: x => !!SERIES[x] })) };
+      sitemapCache = { at: Date.now(), xml: sitemapXml('https://' + CANONICAL_HOST, await sitemapPaths(page, 50, { familia: f => !!familyBySlug(f), serie: x => !!SERIES[x] }, await articleSlugs())) };
     }
     res.type('application/xml').setHeader('Cache-Control', 'public, max-age=3600'); res.send(sitemapCache.xml);
   } catch { res.status(503).setHeader('Cache-Control', 'no-store').setHeader('Retry-After', '300'); res.end(); }
@@ -194,6 +202,21 @@ app.post('/__latido', express.json({ limit: '1kb' }), (req, res) => {
   fetch(`${BACKOFFICE_URL}/api/tienda/v1/presencia`, {
     method: 'POST', headers: { 'X-Store-Key': STORE_KEY, 'Content-Type': 'application/json' },
     body: JSON.stringify({ visitante: v, conCuenta: !!readSessionCookie(req.headers.cookie), ...viewerPlace(req) }), signal: AbortSignal.timeout(4000),
+  }).catch(() => undefined);
+});
+/** Un paso del recorrido de la visita (ver core/journey.ts). Igual que el latido: siempre 204 y nunca le falla a la tienda. */
+const RUTA_RE = /^\/[a-z0-9._\/…-]{0,120}$/;
+app.post('/__paso', express.json({ limit: '1kb' }), (req, res) => {
+  noStore(res);
+  res.status(204).end();
+  const b = req.body ?? {};
+  const previa = b.previa == null ? null : b.previa;
+  if (CONFIG_ERROR || req.header('X-Tienda') !== '1' || typeof b.s !== 'string' || !/^[a-f0-9]{32}$/.test(b.s) || typeof b.ruta !== 'string' || !RUTA_RE.test(b.ruta)
+    || (previa !== null && (typeof previa !== 'string' || !RUTA_RE.test(previa))) || limited(req, 'paso', 120)) { return; }
+  const origen = typeof b.origen === 'string' ? b.origen.toLowerCase().replace(/[^a-z0-9._ \/-]/g, '').slice(0, 90) : '';
+  fetch(`${BACKOFFICE_URL}/api/tienda/v1/recorrido`, {
+    method: 'POST', headers: { 'X-Store-Key': STORE_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ sesion: b.s, ruta: b.ruta, previa, origen: origen || 'directo' }), signal: AbortSignal.timeout(4000),
   }).catch(() => undefined);
 });
 /** El identificador de cliente de Google de la tienda (público). Se pregunta al back-office y se recuerda 5 minutos; null = la tienda no tiene cuentas. */

@@ -15,7 +15,7 @@ export interface PageSeo {
   description: string;
   /** Foto para compartir; relativa o absoluta. Sin ella va la de la tienda. */
   image?: string | null;
-  type?: 'website' | 'product';
+  type?: 'website' | 'product' | 'article';
   /** Datos estructurados (schema.org) de la página; `null` los quita. */
   jsonLd?: object | null;
 }

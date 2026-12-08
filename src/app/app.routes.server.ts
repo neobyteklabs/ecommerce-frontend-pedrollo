@@ -13,6 +13,8 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'serie/:serie', renderMode: RenderMode.Server },
   { path: 'producto/:id', renderMode: RenderMode.Server },
   { path: 'buscar', renderMode: RenderMode.Server },
+  { path: 'blog', renderMode: RenderMode.Server },
+  { path: 'blog/:slug', renderMode: RenderMode.Server },
   { path: 'seguimiento', renderMode: RenderMode.Server },
   { path: 'seguimiento/:folio', renderMode: RenderMode.Server },
   { path: 'catalogo', renderMode: RenderMode.Prerender },

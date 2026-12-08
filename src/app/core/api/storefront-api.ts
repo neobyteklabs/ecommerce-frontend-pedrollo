@@ -111,6 +111,10 @@ export const storeKeyInterceptor: HttpInterceptorFn = (req, next) => {
   return key && base && req.url.startsWith(base) ? next(req.clone({ setHeaders: { 'X-Store-Key': key } })) : next(req);
 };
 
+/** Un artículo del blog como lo lista la tienda. Las fechas son ISO; `actualizado` solo difiere de `publicado` si se editó después. */
+export interface ArticleSummary { slug: string; titulo: string; resumen: string; autor: string | null; publicado: string; actualizado: string; }
+export interface Article extends ArticleSummary { cuerpo: string; }
+
 @Injectable({ providedIn: 'root' })
 export class StorefrontApi {
   private base = inject(API_BASE);
@@ -160,6 +164,9 @@ export class StorefrontApi {
     return firstValueFrom(this.http.post<InvoiceRequested>(`${this.base}/api/tienda/v1/seguimiento/${encodeURIComponent(folio)}/factura`, form, { params: { contacto } }));
   }
   /** La ficha pública. Debe llamarse en contexto de inyección (campo de componente). */
+  /** Blog: los artículos publicados, el más reciente primero. */
+  articles() { return httpResource<ArticleSummary[]>(() => `${this.base}/api/tienda/v1/articulos`); }
+  article(slug: () => string) { return httpResource<Article>(() => `${this.base}/api/tienda/v1/articulos/${encodeURIComponent(slug())}`); }
   product(slug: () => string) {
     return httpResource<StorefrontProduct>(() => `${this.base}/api/tienda/v1/productos/${encodeURIComponent(slug())}`);
   }

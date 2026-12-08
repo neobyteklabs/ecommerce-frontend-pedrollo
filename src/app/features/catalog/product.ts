@@ -7,7 +7,7 @@ import { CartService } from '../../core/cart';
 import { ToastService } from '../../core/toast';
 import { BRAND } from '../../core/brand';
 import { SERIES, familyBySlug } from '../../core/catalog';
-import { Icon, ImgSlot, ProductCard, Price, Qty, Alert, QuoteForm, PdfModal } from '../../shared/ui';
+import { Icon, ImgSlot, ProductCard, Price, Qty, Alert, QuoteForm, PdfModal, ShippingEstimate } from '../../shared/ui';
 import { Reveal } from '../../shared/directives/motion';
 import { SpecRow, readableDescription, specSummary, specsFromDescription } from '../../core/specs';
 import { Seo, productJsonLd } from '../../core/seo';
@@ -27,7 +27,7 @@ interface GalleryItem { slot: string; src: string | null; kind: 'catalog' | 'sce
  *  vienen del paquete de la serie; los marcados "pendiente aprobacion" solo se ven en modo revisión. */
 import { NotFound } from '../errors/not-found';
 @Component({
-  selector: 'bsv-product', imports: [RouterLink, Icon, ImgSlot, ProductCard, Price, Qty, Alert, Reveal, QuoteForm, PdfModal, NotFound],
+  selector: 'bsv-product', imports: [RouterLink, Icon, ImgSlot, ProductCard, Price, Qty, Alert, Reveal, QuoteForm, PdfModal, ShippingEstimate, NotFound],
   host: { class: 'container block', 'data-page': 'Producto' },
   template: `
   @if (p(); as p) {
@@ -80,6 +80,7 @@ import { NotFound } from '../errors/not-found';
         @if (price() != null && avail() === 'carrito') {
           <div class="row-qty"><label class="label">Cantidad</label><bsv-qty [(value)]="qty" /></div>
           <button class="btn btn-primary btn-lg btn-block" type="button" [class.is-loading]="adding()" (click)="add()"><bsv-icon name="cart" style="--icon:20px" /> Agregar al carrito</button>
+          <bsv-shipping-estimate [slug]="p.id" [qty]="qty()" />
         } @else if (quoting()) {
           <bsv-quote-form [slug]="p.id" [model]="p.model" [initialQty]="qty()" (cancel)="quoting.set(false)" />
         } @else {

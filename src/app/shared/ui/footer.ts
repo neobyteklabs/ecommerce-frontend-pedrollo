@@ -27,7 +27,7 @@ const GLIFOS: Record<string, string> = {
         <div class="social" data-component="SocialLinks">@for (r of redes; track r.id) { <a [href]="r.url" target="_blank" rel="noopener" [attr.aria-label]="r.nombre + ' de ' + brand.vendedor.nombreComercial" [title]="r.nombre"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path [attr.d]="glifos[r.id]" fill="currentColor" /></svg></a> }</div></div>
       <div><h4>Tienda</h4><a routerLink="/categoria/perifericas">Periféricas</a><br /><a routerLink="/categoria/centrifugas">Centrífugas</a><br /><a routerLink="/categoria/multietapas">Multietapas</a><br /><a routerLink="/categoria/pozo-profundo">Pozo profundo</a><br /><a routerLink="/categoria/presurizacion">Presurización</a></div>
       <div><h4>Tu compra</h4><a routerLink="/seguimiento">Rastrea tu pedido o cotización</a><br /><a routerLink="/seguimiento" [queryParams]="{ factura: 1 }">Solicitar factura</a><br /><a routerLink="/terminos" fragment="envios">Envíos y entrega</a><br /><a routerLink="/terminos" fragment="devoluciones">Devoluciones y cancelaciones</a></div>
-      <div><h4>Ayuda</h4><a routerLink="/contacto">Contacto</a><br /><a routerLink="/terminos">Términos y condiciones</a><br /><a routerLink="/privacidad">Aviso de privacidad</a></div>
+      <div><h4>Ayuda</h4><a routerLink="/contacto">Contacto</a><br /><a routerLink="/blog">Blog</a><br /><a routerLink="/terminos">Términos y condiciones</a><br /><a routerLink="/privacidad">Aviso de privacidad</a></div>
     </div>
     <div class="legal"><span>© 2026 {{ brand.vendedor.nombreComercial }} · {{ brand.vendedor.razonSocial }}</span><span>Pagos seguros con {{ brand.vendedor.pasarela }} · Precios en MXN con IVA incluido</span></div>
   </div></footer>`,

@@ -27,7 +27,8 @@ const SEGMENT = /^[a-z0-9][a-z0-9._-]*$/i;
  * anunciar a los buscadores una categoría que responde 404.
  */
 export async function sitemapPaths(fetchPage: (page: number) => Promise<SitemapPage>, maxPages = 50,
-                                   existe: { familia?: (slug: string) => boolean; serie?: (slug: string) => boolean } = {}): Promise<string[]> {
+                                   existe: { familia?: (slug: string) => boolean; serie?: (slug: string) => boolean } = {},
+                                   articulos: string[] = []): Promise<string[]> {
   const fijas = ['/', '/catalogo', '/contacto', '/terminos', '/privacidad'];
   const familias = new Set<string>(), series = new Set<string>(), productos = new Set<string>();
   for (let page = 0, total = 1; page < total && page < maxPages; page++) {
@@ -39,7 +40,9 @@ export async function sitemapPaths(fetchPage: (page: number) => Promise<SitemapP
       if (p.seriesSlug && SEGMENT.test(p.seriesSlug) && (existe.serie?.(p.seriesSlug) ?? true)) series.add(p.seriesSlug);
     }
   }
-  return [...fijas, ...[...familias].sort().map(f => '/categoria/' + f), ...[...series].sort().map(s => '/serie/' + s), ...[...productos].sort().map(p => '/producto/' + p)];
+  return [...fijas, ...[...familias].sort().map(f => '/categoria/' + f), ...[...series].sort().map(s => '/serie/' + s), ...[...productos].sort().map(p => '/producto/' + p),
+    // El blog solo se anuncia cuando tiene algo publicado: una lista vacía no es contenido.
+    ...(articulos.length ? ['/blog', ...articulos.filter(s => SEGMENT.test(s)).sort().map(s => '/blog/' + s)] : [])];
 }
 
 export function sitemapXml(origin: string, paths: string[]): string {
