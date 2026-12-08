@@ -2,7 +2,11 @@
 """
 Instala el despiece de una serie (sección «De qué está hecha»): un despiece maestro + un acercamiento por tarjeta.
 
-  python3 tools/series/instalar_despiece.py <carpeta despiece-<slug>> --logo <png del logotipo rasterizado>
+  python3 tools/series/instalar_despiece.py <carpeta despiece-<slug>> --logo <png del logotipo rasterizado> \\
+      [--pie-ancha "<pie de la escena apaisada>"] [--pie-alta "<pie de la escena vertical>"]
+
+Los pies de las dos escenas vienen pensados para pozo profundo (tablero en superficie y corte con la bomba sumergida). Una serie de
+superficie los declara con `--pie-ancha` y `--pie-alta`: ahí la bomba va en seco y decir «sumergida en el pozo» sería falso.
 
 Lee `manifiesto.json` (slug, matriz con `archivo` y `recuadros_normalizados`) y los PNG con transparencia. A cada imagen:
   1. le quita los restos de alfa casi invisibles y deja las piezas opacas;
@@ -57,8 +61,9 @@ def cuadro(im, lado, ocupa=0.84):
 
 def main():
     args = sys.argv[1:]
-    if len(args) != 3 or args[1] != '--logo': sys.exit(__doc__)
-    src, logo = args[0], mascara_logo(args[2]); man = json.load(open(os.path.join(src, 'manifiesto.json'), encoding='utf-8'))
+    opt = dict(zip(args[1::2], args[2::2]))
+    if len(args) % 2 != 1 or '--logo' not in opt or set(opt) - {'--logo', '--pie-ancha', '--pie-alta'}: sys.exit(__doc__)
+    src, logo = args[0], mascara_logo(opt['--logo']); man = json.load(open(os.path.join(src, 'manifiesto.json'), encoding='utf-8'))
     slug = man['slug']; destino = os.path.join(ROOT, 'public', 'media', 'series', slug, 'despiece'); os.makedirs(destino, exist_ok=True)
     base = f'media/series/{slug}/despiece/'
 
@@ -81,8 +86,8 @@ def main():
 
     # Escenas de aplicación (opcionales): fotos completas, así que la marca cruza el centro de la escena.
     escenas = []
-    for archivo, tipo, pie in (('aplicacion-superficie.png', 'ancha', 'En superficie: tubería, válvulas y tablero. Imagen ilustrativa.'),
-                               ('aplicacion-corte-ilustrativo.png', 'alta', 'Corte ilustrativo: la bomba trabaja sumergida en el pozo.')):
+    for archivo, tipo, pie in (('aplicacion-superficie.png', 'ancha', opt.get('--pie-ancha', 'En superficie: tubería, válvulas y tablero. Imagen ilustrativa.')),
+                               ('aplicacion-corte-ilustrativo.png', 'alta', opt.get('--pie-alta', 'Corte ilustrativo: la bomba trabaja sumergida en el pozo.'))):
         p = os.path.join(src, 'aplicaciones-reales', archivo)
         if not os.path.exists(p): continue
         im = Image.open(p).convert('RGBA'); f = min(1, 1600 / im.width); im = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS)

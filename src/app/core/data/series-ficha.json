@@ -712,6 +712,105 @@
   },
   "fuente": "Ficha técnica Pedrollo 6PD, 60 Hz."
  },
+ "cp": {
+  "aplicacion": {
+   "puntos": [
+    "Se instala en seco, fuera del agua: aspira hasta 7 m de altura manométrica.",
+    "Líquido de −10 °C a +90 °C; ambiente de −10 °C a +40 °C.",
+    "Presión máxima en el cuerpo de la bomba: 10 bar.",
+    "Motores trifásicos de alta eficiencia IE3; monofásicos con protección térmica integrada en el bobinado.",
+    "Bajo pedido: sello mecánico especial y protección IP X5 para CP 160 y CP 210."
+   ],
+   "texto": "Electrobomba centrífuga de superficie para agua limpia y líquidos químicamente no agresivos para los materiales de la bomba. Por su fiabilidad y facilidad de uso se emplea en los sectores civil, agrícola e industrial: suministro de agua, aire acondicionado o refrigeración y riego.",
+   "titulo": "Dónde trabaja."
+  },
+  "datos": {
+   "cifras": [
+    {
+     "k": "Potencia",
+     "n": "CP 160 a CP 750",
+     "v": "1.5 – 25 HP"
+    },
+    {
+     "k": "Caudal máximo",
+     "n": "CP 700 y CP 750",
+     "v": "900 l/min"
+    },
+    {
+     "k": "Altura máxima",
+     "n": "CP 750A",
+     "v": "107 m"
+    },
+    {
+     "k": "Aspiración",
+     "n": "altura manométrica",
+     "v": "hasta 7 m"
+    },
+    {
+     "k": "Bocas",
+     "n": "succión × descarga",
+     "v": "1½″ × 1″ · 2″ × 2″ NPT"
+    },
+    {
+     "k": "Peso",
+     "n": "según modelo",
+     "v": "18.7 – 120 kg"
+    },
+    {
+     "k": "Motor",
+     "n": "aislamiento clase F, servicio continuo S1",
+     "v": "2 polos · IE3"
+    },
+    {
+     "k": "Protección",
+     "n": "CP 160 · CP 210 a CP 750",
+     "v": "IP X4 · IP X5"
+    }
+   ],
+   "tabla": {
+    "cols": [
+     "Modelos",
+     "Potencia",
+     "Caudal",
+     "Altura"
+    ],
+    "filas": [
+     [
+      "CP 160",
+      "1.5 – 3 HP",
+      "hasta 240 l/min",
+      "hasta 43 m"
+     ],
+     [
+      "CP 210",
+      "4 – 5.5 HP",
+      "hasta 280 l/min",
+      "hasta 61 m"
+     ],
+     [
+      "CP 680",
+      "5.5 – 10 HP",
+      "hasta 600 l/min",
+      "hasta 73 m"
+     ],
+     [
+      "CP 700",
+      "7.5 – 12.5 HP",
+      "hasta 900 l/min",
+      "hasta 65 m"
+     ],
+     [
+      "CP 750",
+      "15 – 25 HP",
+      "hasta 900 l/min",
+      "hasta 107 m"
+     ]
+    ]
+   },
+   "titulo": "La ficha, en datos."
+  },
+  "fuente": "Ficha técnica Pedrollo CP 1.1 – 18.5 kW, 60 Hz. Los modelos CP 600 a CP 670 tienen su propia ficha."
+ },
  "fluid-solar": {
   "aplicacion": {
    "puntos": [
@@ -1096,5 +1195,147 @@
    "titulo": "La ficha, en datos."
   },
   "fuente": "Ficha técnica Pedrollo PX600, 60 Hz."
+ },
+ "px-800": {
+  "aplicacion": {
+   "puntos": [
+    "Rebobinable; camisa en acero inoxidable y soportes superior e inferior en acero inoxidable AISI 304.",
+    "Rotor con eje en AISI 431 y cojinetes de grafito; suspensión tipo Mitchell.",
+    "Temperatura máxima del agua 30 °C; hasta 50 °C con bobinado PE2+PA.",
+    "Hasta 10 arranques por hora; variación de tensión admitida de ± 10 %.",
+    "Bajo pedido: arranque estrella-triángulo, sello mecánico, sensor de temperatura PT100 y construcción totalmente en acero inoxidable AISI 316, Dúplex o AISI 904."
+   ],
+   "texto": "Motor sumergible de 8″ para accionar bombas sumergibles de pozo en uso civil, agrícola e industrial. Se acopla debajo de la bomba, con acoplamiento NEMA, y trabaja sumergido junto con ella.",
+   "titulo": "Dónde trabaja."
+  },
+  "datos": {
+   "cifras": [
+    {
+     "k": "Potencia",
+     "n": "40 a 150 HP",
+     "v": "30 – 110 kW"
+    },
+    {
+     "k": "Tensión trifásica",
+     "n": "según modelo",
+     "v": "230 / 400 / 460 V"
+    },
+    {
+     "k": "Diámetro",
+     "n": "para pozos de 8″; acoplamiento NEMA",
+     "v": "194 mm"
+    },
+    {
+     "k": "Longitud",
+     "n": "según potencia",
+     "v": "993 – 1,733 mm"
+    },
+    {
+     "k": "Peso",
+     "n": "según potencia",
+     "v": "150 – 300 kg"
+    },
+    {
+     "k": "Carga axial",
+     "n": "suspensión tipo Mitchell",
+     "v": "45,000 N"
+    },
+    {
+     "k": "Protección",
+     "n": "aislamiento clase F, factor de servicio 1.15",
+     "v": "IP 68"
+    },
+    {
+     "k": "Garantía",
+     "n": "condiciones generales de venta Pedrollo",
+     "v": "2 años"
+    }
+   ],
+   "titulo": "La ficha, en datos."
+  },
+  "fuente": "Ficha técnica Pedrollo PX800, 60 Hz."
+ },
+ "up": {
+  "aplicacion": {
+   "puntos": [
+    "Trabaja sumergida, en posición vertical u horizontal (kit de soporte horizontal bajo pedido), hasta 20 m por debajo del nivel del agua.",
+    "Temperatura del líquido hasta +40 °C; admite hasta 150 g/m³ de arena.",
+    "Doble sello mecánico con cámara de aceite interpuesta.",
+    "Versiones monofásicas con interruptor de flotador y protección térmica integrada en el bobinado.",
+    "Cable de alimentación de 10 m, aprobado para agua potable; bajo pedido, de 20 o 30 m."
+   ],
+   "texto": "Electrobomba sumergible multicelular para agua limpia en uso doméstico, civil y agrícola: distribución de agua con tanques hidroneumáticos, riego de huertos y jardines y aumento de presión. Sus soluciones patentadas evitan que se bloquee aun tras largos periodos sin uso.",
+   "titulo": "Dónde trabaja."
+  },
+  "datos": {
+   "cifras": [
+    {
+     "k": "Hidráulicas",
+     "n": "UP 2, 4 y 8",
+     "v": "3"
+    },
+    {
+     "k": "Diámetro",
+     "n": "toda la serie",
+     "v": "150 mm"
+    },
+    {
+     "k": "Descarga",
+     "n": "rosca ISO 228/1",
+     "v": "1¼″"
+    },
+    {
+     "k": "Potencia",
+     "n": "1 a 2 HP",
+     "v": "0.75 – 1.5 kW"
+    },
+    {
+     "k": "Tensión",
+     "n": "monofásica (UPm) · trifásica (UP)",
+     "v": "220 V · 380 V"
+    },
+    {
+     "k": "Altura",
+     "n": "de la electrobomba, según modelo",
+     "v": "384 – 488 mm"
+    },
+    {
+     "k": "Peso",
+     "n": "según modelo",
+     "v": "12.3 – 17.1 kg"
+    },
+    {
+     "k": "Protección",
+     "n": "aislamiento clase F, servicio continuo S1",
+     "v": "IP X8"
+    }
+   ],
+   "tabla": {
+    "cols": [
+     "Hidráulica",
+     "Caudal",
+     "Etapas"
+    ],
+    "filas": [
+     [
+      "UP 2",
+      "hasta 100 l/min",
+      "2 a 4"
+     ],
+     [
+      "UP 4",
+      "hasta 150 l/min",
+      "2 a 4"
+     ],
+     [
+      "UP 8",
+      "hasta 200 l/min",
+      "2 a 3"
+     ]
+    ]
+   },
+   "titulo": "La ficha, en datos."
+  },
+  "fuente": "Ficha técnica Pedrollo UP, 60 Hz."
  }
 }

@@ -15,6 +15,7 @@ import { POLITICA } from '../../core/legal';
 import { Analytics } from '../../core/analytics';
 import { StorefrontApi, GallerySection, StoreDocument } from '../../core/api/storefront-api';
 import { cardFromProduct, cardFromSummary, productFromApi } from '../../core/api/storefront-view';
+import { fotoTecnicaUrl } from '../../core/api/foto-tecnica';
 
 /** «850 KB», «1.2 MB»: el peso de un PDF para el comprador. */
 export function pesoLegible(bytes: number): string { return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`; }
@@ -143,7 +144,12 @@ export class ProductPage {
   id = input.required<string>();
   products = inject(ProductService); private cart = inject(CartService); toast = inject(ToastService); brand = inject(BRAND);
   /** Del manifiesto local si lo conoce; si no, de la API de tienda (todo producto publicado tiene ficha, no solo la muestra del manifiesto). */
-  p = computed(() => this.products.byId(this.id()) ?? (this.remote.hasValue() && this.remote.value() ? productFromApi(this.remote.value()!) : undefined));
+  /** El producto: el del manifiesto local o, si no está, el que arma la API. Si el local no trae foto de su serie, toma la del catálogo. */
+  p = computed(() => {
+    const api = this.remote.hasValue() ? this.remote.value() : null; const local = this.products.byId(this.id());
+    if (!local) return api ? productFromApi(api) : undefined;
+    return local.catalog || !api ? local : { ...local, catalog: fotoTecnicaUrl(api.imageKey) };
+  });
   /** Manda la tienda viva: si el back-office lo tiene publicado, se muestra aunque el manifiesto local (una foto de cuando se generó) lo
    *  marque «no confirmado». Mientras la API carga no se pinta el aviso, para que no parpadee. */
   publicable = computed(() => { const p = this.p(); return !!p && (this.products.isPublishable(p) || this.remote.isLoading() || (this.remote.hasValue() && !!this.remote.value())); });

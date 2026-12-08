@@ -12,6 +12,7 @@ import { LookupGuard } from './lookup-guard';
 import { feedItems, feedXml, FeedPage } from './merchant-feed';
 import { imageFor } from './app/core/images';
 import { SERIES, familyBySlug } from './app/core/catalog';
+import { FOTO_TECNICA_PATH, fotoTecnicaHandler } from './app/core/api/foto-tecnica';
 import { robotsTxt, sitemapPaths, sitemapXml, SitemapPage, wwwRedirect } from './sitemap';
 import { buyerOf, clearedCookie, looksLikeSession, readSessionCookie, sessionCookie } from './account-proxy';
 
@@ -208,6 +209,12 @@ async function googleClientIdNow(): Promise<string | null> {
   return googleClientId?.value ?? null;
 }
 
+/** La foto técnica del catálogo (respaldo de la tarjeta, ver foto-tecnica.ts): binaria y cacheable, así que no pasa por el proxy de JSON de abajo. */
+const fotoTecnica = fotoTecnicaHandler(BACKOFFICE_URL, STORE_KEY);
+app.get(FOTO_TECNICA_PATH + '{*key}', (req, res) => {
+  const out = { status: (c: number) => { res.status(c); return out; }, setHeader: (n: string, v: string) => res.setHeader(n, v), send: (b?: Uint8Array | string) => res.send(typeof b === 'string' || b === undefined ? b : Buffer.from(b)) };
+  return fotoTecnica(req.path, out);
+});
 /** Proxy GET hacia la API de tienda (ficha, listados, pedido y seguimiento por folio + contacto, PDF). Devuelve estado, Content-Type y cuerpo tal cual. */
 const FILE_BY_TOKEN_RE = /^\/api\/tienda\/v1\/(facturas\/constancia|pagos\/comprobante)\/[0-9a-f]{64}$/;
 app.get('/api/tienda/{*splat}', async (req, res) => {

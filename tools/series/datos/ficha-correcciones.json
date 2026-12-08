@@ -71,5 +71,30 @@
   "tecnicas": {
    "Temperatura del líquido": "hasta +30 °C (hasta +50 °C con bobinado PE2+PA)"
   }
+ },
+ "up": {
+  "tecnicas": {
+   "Caudal": "hasta 200 l/min (12 m³/h)",
+   "Altura manométrica": "hasta 92 m",
+   "Grado de protección IP": "IP X8"
+  }
+ },
+ "cp": {
+  "renombra": {
+   "Carcasa": "Tapa",
+   "Eje": "Eje motor"
+  },
+  "tecnicas": {
+   "Altura": "hasta 107 m",
+   "Protección": "IP X4 (CP 160) · IP X5 (CP 210, 680, 700 y 750)"
+  },
+  "constructivas": {
+   "Rodete": "Acero inoxidable (CP 160, 210, 680 y 700) · Hierro fundido (CP 750)"
+  }
+ },
+ "px-800": {
+  "tecnicas": {
+   "Temperatura del líquido": "hasta +30 °C (hasta +50 °C con bobinado PE2+PA)"
+  }
  }
 }

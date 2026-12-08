@@ -1670,6 +1670,95 @@
    }
   ]
  },
+ "cp": {
+  "alto": 741,
+  "ancho": 2159,
+  "aplicacion": [
+   {
+    "img": "media/series/cp/despiece/serie-cp-aplicacion-superficie.webp",
+    "pie": "Junto a la cisterna, instalada en seco. Imagen ilustrativa.",
+    "tipo": "ancha"
+   },
+   {
+    "img": "media/series/cp/despiece/serie-cp-aplicacion-corte-ilustrativo.webp",
+    "pie": "En riego, bajo techo y sobre base firme. Imagen ilustrativa.",
+    "tipo": "alta"
+   }
+  ],
+  "img": "media/series/cp/despiece/serie-cp-despiece.webp",
+  "pestanas": {
+   "curvas": [
+    {
+     "alto": 1098,
+     "ancho": 1600,
+     "img": "media/series/cp/despiece/serie-cp-curva-cp-160-210.webp",
+     "nombre": "CP 160 · 210"
+    },
+    {
+     "alto": 1098,
+     "ancho": 1600,
+     "img": "media/series/cp/despiece/serie-cp-curva-cp-680-700.webp",
+     "nombre": "CP 680 · 700"
+    },
+    {
+     "alto": 1112,
+     "ancho": 1346,
+     "img": "media/series/cp/despiece/serie-cp-curva-cp-750.webp",
+     "nombre": "CP 750"
+    }
+   ]
+  },
+  "piezas": [
+   {
+    "cajas": [
+     {
+      "h": 0.8273,
+      "w": 0.1677,
+      "x": 0.2154,
+      "y": 0.1107
+     }
+    ],
+    "img": "media/series/cp/despiece/serie-cp-pieza-1-cuerpo-bomba.webp",
+    "nombre": "Cuerpo bomba"
+   },
+   {
+    "cajas": [
+     {
+      "h": 0.5128,
+      "w": 0.1047,
+      "x": 0.402,
+      "y": 0.2969
+     }
+    ],
+    "img": "media/series/cp/despiece/serie-cp-pieza-2-rodete.webp",
+    "nombre": "Rodete"
+   },
+   {
+    "cajas": [
+     {
+      "h": 0.0715,
+      "w": 0.063,
+      "x": 0.6744,
+      "y": 0.471
+     }
+    ],
+    "img": "media/series/cp/despiece/serie-cp-pieza-3-eje.webp",
+    "nombre": "Eje motor"
+   },
+   {
+    "cajas": [
+     {
+      "h": 0.5682,
+      "w": 0.1209,
+      "x": 0.5461,
+      "y": 0.2443
+     }
+    ],
+    "img": "media/series/cp/despiece/serie-cp-pieza-4-carcasa.webp",
+    "nombre": "Tapa"
+   }
+  ]
+ },
  "fluid-solar": {
   "alto": 962,
   "ancho": 2162,
@@ -2287,6 +2376,236 @@
     ],
     "img": "media/series/px-600/despiece/serie-px-600-pieza-3-base-motor.webp",
     "nombre": "Base motor"
+   }
+  ]
+ },
+ "px-800": {
+  "alto": 909,
+  "ancho": 2134,
+  "aplicacion": [
+   {
+    "img": "media/series/px-800/despiece/serie-px-800-aplicacion-superficie.webp",
+    "pie": "En superficie: tubería, válvulas y tablero. Imagen ilustrativa.",
+    "tipo": "ancha"
+   },
+   {
+    "img": "media/series/px-800/despiece/serie-px-800-aplicacion-corte-ilustrativo.webp",
+    "pie": "Corte ilustrativo: la bomba trabaja sumergida en el pozo.",
+    "tipo": "alta"
+   }
+  ],
+  "img": "media/series/px-800/despiece/serie-px-800-despiece.webp",
+  "pestanas": {
+   "modelos": {
+    "alto": 1100,
+    "ancho": 1600,
+    "img": "media/series/px-800/despiece/serie-px-800-modelos-a-escala.webp",
+    "items": [
+     {
+      "mm": 1123,
+      "nombre": "PX860"
+     },
+     {
+      "mm": 1233,
+      "nombre": "PX875"
+     },
+     {
+      "mm": 1383,
+      "nombre": "PX8100"
+     },
+     {
+      "mm": 1583,
+      "nombre": "PX8125"
+     },
+     {
+      "mm": 1733,
+      "nombre": "PX8150"
+     }
+    ],
+    "nota": "Longitud del motor, a escala, según la ficha técnica."
+   }
+  },
+  "piezas": [
+   {
+    "cajas": [
+     {
+      "h": 0.3267,
+      "w": 0.1537,
+      "x": 0.2404,
+      "y": 0.4147
+     }
+    ],
+    "img": "media/series/px-800/despiece/serie-px-800-pieza-1-camisa.webp",
+    "nombre": "Camisa"
+   },
+   {
+    "cajas": [
+     {
+      "h": 0.3245,
+      "w": 0.1293,
+      "x": 0.1092,
+      "y": 0.4202
+     }
+    ],
+    "img": "media/series/px-800/despiece/serie-px-800-pieza-2-soporte-superior.webp",
+    "nombre": "Soporte superior"
+   },
+   {
+    "cajas": [
+     {
+      "h": 0.2959,
+      "w": 0.1087,
+      "x": 0.8721,
+      "y": 0.4312
+     }
+    ],
+    "img": "media/series/px-800/despiece/serie-px-800-pieza-3-base-motor.webp",
+    "nombre": "Base motor"
+   }
+  ]
+ },
+ "up": {
+  "alto": 782,
+  "ancho": 2057,
+  "aplicacion": [
+   {
+    "img": "media/series/up/despiece/serie-up-aplicacion-superficie.webp",
+    "pie": "En superficie: tubería, válvulas y tablero. Imagen ilustrativa.",
+    "tipo": "ancha"
+   },
+   {
+    "img": "media/series/up/despiece/serie-up-aplicacion-corte-ilustrativo.webp",
+    "pie": "Corte ilustrativo: la bomba trabaja sumergida en el pozo.",
+    "tipo": "alta"
+   }
+  ],
+  "img": "media/series/up/despiece/serie-up-despiece.webp",
+  "pestanas": {
+   "curvas": [
+    {
+     "alto": 1111,
+     "ancho": 1593,
+     "img": "media/series/up/despiece/serie-up-curva-campo-de-prestaciones.webp",
+     "nombre": "Campo de prestaciones"
+    }
+   ],
+   "modelos": {
+    "alto": 1100,
+    "ancho": 2637,
+    "img": "media/series/up/despiece/serie-up-modelos-a-escala.webp",
+    "items": [
+     {
+      "mm": 384,
+      "nombre": "UP 2/2 · 4/2"
+     },
+     {
+      "mm": 441,
+      "nombre": "UP 2/3 · 4/3"
+     },
+     {
+      "mm": 488,
+      "nombre": "UP 2/4 · 4/4"
+     }
+    ],
+    "nota": "Altura de la electrobomba, a escala, según la ficha técnica. UP 8/2 mide 414 mm y UP 8/3, 461 mm."
+   }
+  },
+  "piezas": [
+   {
+    "cajas": [
+     {
+      "h": 0.1202,
+      "w": 0.0277,
+      "x": 0.1638,
+      "y": 0.5013
+     }
+    ],
+    "img": "media/series/up/despiece/serie-up-pieza-1-boca-de-impulsion.webp",
+    "nombre": "Boca de impulsión"
+   },
+   {
+    "cajas": [
+     {
+      "h": 0.3248,
+      "w": 0.2455,
+      "x": 0.1915,
+      "y": 0.399
+     }
+    ],
+    "img": "media/series/up/despiece/serie-up-pieza-2-camisa-de-la-bomba.webp",
+    "nombre": "Camisa de la bomba"
+   },
+   {
+    "cajas": [
+     {
+      "h": 0.2928,
+      "w": 0.0506,
+      "x": 0.4448,
+      "y": 0.4169
+     },
+     {
+      "h": 0.2928,
+      "w": 0.0501,
+      "x": 0.5591,
+      "y": 0.4169
+     },
+     {
+      "h": 0.2928,
+      "w": 0.0496,
+      "x": 0.6743,
+      "y": 0.4169
+     },
+     {
+      "h": 0.2928,
+      "w": 0.0501,
+      "x": 0.7895,
+      "y": 0.4169
+     }
+    ],
+    "img": "media/series/up/despiece/serie-up-pieza-3-rodetes.webp",
+    "nombre": "Rodetes"
+   },
+   {
+    "cajas": [
+     {
+      "h": 0.3171,
+      "w": 0.0583,
+      "x": 0.4968,
+      "y": 0.4041
+     },
+     {
+      "h": 0.3171,
+      "w": 0.0583,
+      "x": 0.6116,
+      "y": 0.4041
+     },
+     {
+      "h": 0.3171,
+      "w": 0.0588,
+      "x": 0.7268,
+      "y": 0.4041
+     },
+     {
+      "h": 0.3171,
+      "w": 0.0583,
+      "x": 0.8415,
+      "y": 0.4041
+     }
+    ],
+    "img": "media/series/up/despiece/serie-up-pieza-4-difusores.webp",
+    "nombre": "Difusores"
+   },
+   {
+    "cajas": [
+     {
+      "h": 0.0512,
+      "w": 0.7778,
+      "x": 0.1993,
+      "y": 0.7992
+     }
+    ],
+    "img": "media/series/up/despiece/serie-up-pieza-5-eje.webp",
+    "nombre": "Eje"
    }
   ]
  }

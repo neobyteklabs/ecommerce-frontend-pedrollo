@@ -1,6 +1,7 @@
 import { StorefrontProduct, StorefrontProductSummary } from './storefront-api';
 import { Product, mxn } from '../products';
 import { imageFor } from '../images';
+import { fotoTecnicaUrl } from './foto-tecnica';
 import { familyBySlug } from '../catalog';
 import { modelSlug } from '../resources';
 
@@ -22,7 +23,7 @@ export function cardFromSummary(p: StorefrontProductSummary): CardItem {
   const specs = [p.hp ? `${p.hp} HP` : null, p.phase, p.voltage ? `${p.voltage} V` : null].filter(Boolean).join(' · ');
   return {
     id: p.slug, model: p.model, name: `Serie ${p.series ?? '—'}${familyName ? ' · ' + familyName : ''}`,
-    serie: serieSlug, serieName: p.series ?? '', catalog: imageFor(`catalog-${serieSlug}`),
+    serie: serieSlug, serieName: p.series ?? '', catalog: imageFor(`catalog-${serieSlug}`) ?? fotoTecnicaUrl(p.imageKey),
     price: p.price?.amount ?? null, before: p.price?.before ?? null, promoLabel: p.price?.promotion?.label ?? null,
     avail: p.availability?.state ?? null, specs: specs || 'Pedrollo · 60 Hz', specsPending: !specs,
     imagen: p.imagen ?? null,
@@ -48,7 +49,7 @@ export function productFromApi(r: StorefrontProduct): Product {
   return {
     id: r.slug, model: r.model, name: `Serie ${r.series ?? '—'}${familyName ? ' · ' + familyName : ''}`, family, familyName, serie, serieName: r.series ?? '',
     price: null, avail: null, hp: num(a['hp']), kw: num(a['kw']), phase: null, voltages: volt, validated: false,
-    catalog: imageFor(`catalog-${serie}`), catalogIsSeriesPhoto: true, hero: imageFor(`serie-${serie}-hero`), gallery: [], technical: null, video: null,
+    catalog: imageFor(`catalog-${serie}`) ?? fotoTecnicaUrl(r.imageKey), catalogIsSeriesPhoto: true, hero: imageFor(`serie-${serie}-hero`), gallery: [], technical: null, video: null,
     enCrm: true, cuts: null,
   };
 }
