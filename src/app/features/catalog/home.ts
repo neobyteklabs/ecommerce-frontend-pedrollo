@@ -12,8 +12,10 @@ import { Reveal } from '../../shared/directives/motion';
 
 const NO_BANNERS: StoreBanners = { hero: [], franja: [], 'banner-marca': [], categoria: {} };
 
+import { BlogCard } from '../blog/blog-card';
+
 @Component({
-  selector: 'bsv-home', imports: [RouterLink, Icon, ImgSlot, ProductCard, ProductSkeleton, Reveal, SeriesRail],
+  selector: 'bsv-home', imports: [RouterLink, Icon, ImgSlot, ProductCard, ProductSkeleton, Reveal, SeriesRail, BlogCard],
   host: { 'data-page': 'Home' },
   template: `
   <section class="hero hero-center" data-component="Hero">
@@ -58,6 +60,14 @@ const NO_BANNERS: StoreBanners = { hero: [], franja: [], 'banner-marca': [], cat
     <div class="product-grid">@for (p of featured(); track p.id; let i = $index) { <bsv-product-card [p]="p" bsvReveal="scale" [revealIndex]="i" /> }@if (featuredRes.isLoading()) { <bsv-product-skeleton /><bsv-product-skeleton /><bsv-product-skeleton /><bsv-product-skeleton /> }</div>
   </section>
 
+  <!-- Guías del blog: solo si hay algo publicado; una portada no anuncia una sección vacía. -->
+  @if (guias().length) {
+  <section class="section container" style="padding-top:0" data-component="Section/Blog">
+    <div class="row" style="justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 style="margin:0">Guías para elegir tu bomba</h2><a routerLink="/blog">Ver todo el blog ›</a></div>
+    <div class="revista-reticula" style="margin-top:var(--space-4)">@for (a of guias(); track a.slug) { <bsv-blog-card [a]="a" /> }</div>
+  </section>
+  }
+
   <section class="trust-band on-ink" data-component="Section/Confianza">
     <div class="container trust">
       <div class="trust-item" bsvReveal [revealIndex]="0"><bsv-icon name="shield" style="--icon:28px" /><div><strong>Distribuidor autorizado</strong><span>Garantía de fábrica y refacciones originales.</span></div></div>
@@ -81,6 +91,9 @@ const NO_BANNERS: StoreBanners = { hero: [], franja: [], 'banner-marca': [], cat
 })
 export class Home {
   products = inject(ProductService); private api = inject(StorefrontApi); private router = inject(Router);
+  private articulos = this.api.articles();
+  /** Las tres guías más recientes del blog; vacío mientras carga, si falla o si no hay publicadas. */
+  guias = computed(() => this.articulos.hasValue() ? (this.articulos.value() ?? []).slice(0, 3) : []);
   cats = FAMILIES;
   /** Series con hero ya instalado y contenido de página; la 2CP (campaña) va primero. */
   seriesDestacadas: SeriesRef[] = seriesWithHero().filter(x => SERIES[x]).sort((a, b) => (a === '2cp' ? -1 : b === '2cp' ? 1 : 0)).slice(0, 12).map(x => ({ slug: x, name: SERIES[x].name.replace(/^Serie /, '') }));

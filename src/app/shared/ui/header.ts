@@ -35,7 +35,7 @@ import { FAMILIES, NAV_FAMILIES } from '../../core/catalog';
       <form class="mobile-search" role="search" (submit)="go($event, qm.value)"><label class="sr-only" for="qm">Buscar</label><div class="input-group"><bsv-icon name="search" style="--icon:20px" /><input #qm id="qm" name="q" type="search" placeholder="Buscar modelo, HP o uso…" /></div></form>
       <nav class="header-nav" aria-label="Categorías" data-component="MainNav">
         <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Inicio</a>
-        @for (c of cats; track c.slug) { <a [routerLink]="['/categoria', c.slug]" routerLinkActive ariaCurrentWhenActive="page">{{ c.name }}</a> }<a routerLink="/catalogo" routerLinkActive ariaCurrentWhenActive="page">Más…</a>
+        @for (c of cats; track c.slug) { <a [routerLink]="['/categoria', c.slug]" routerLinkActive ariaCurrentWhenActive="page">{{ c.name }}</a> }<a routerLink="/catalogo" routerLinkActive ariaCurrentWhenActive="page">Más…</a><a routerLink="/blog" routerLinkActive ariaCurrentWhenActive="page" data-testid="nav-blog">Blog</a>
       </nav>
     </div>
   </header>
@@ -55,6 +55,7 @@ import { FAMILIES, NAV_FAMILIES } from '../../core/catalog';
       }
       <a routerLink="/carrito" routerLinkActive="active"><bsv-icon name="cart" style="--icon:20px" /> Carrito @if (cart.count()) { <span class="muted">({{ cart.count() }})</span> }</a>
       <h3>Ayuda</h3>
+      <a routerLink="/blog" routerLinkActive="active"><bsv-icon name="file" style="--icon:20px" /> Blog · guías para elegir</a>
       <a routerLink="/seguimiento" routerLinkActive="active"><bsv-icon name="truck" style="--icon:20px" /> Rastrea tu pedido o cotización</a>
       <a routerLink="/contacto" routerLinkActive="active"><bsv-icon name="mail" style="--icon:20px" /> Contacto</a>
       <a routerLink="/terminos" routerLinkActive="active"><bsv-icon name="file" style="--icon:20px" /> Términos, envíos y devoluciones</a>

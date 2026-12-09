@@ -57,3 +57,14 @@ describe('cuerpo en HTML', () => {
     expect(htmlFirstImage('<img src="https://x.com/a.jpg"><img alt="a" src="/media/a.jpg">')).toBe('/media/a.jpg');
   });
 });
+
+import { coverImage } from './markdown';
+describe('portada del artículo', () => {
+  it('acepta la imagen de la tienda o su dirección https del CDN, y nada más', () => {
+    expect(coverImage('/media/pedrollo/banner/0123456789abcdef.webp')).toBe('/media/pedrollo/banner/0123456789abcdef.webp');
+    expect(coverImage('https://cdn.pedrollobombas.com/pedrollo/banner/0123456789abcdef.png')).toBe('https://cdn.pedrollobombas.com/pedrollo/banner/0123456789abcdef.png');
+    expect(coverImage('javascript:alert(1)')).toBeNull();
+    expect(coverImage('http://otro.com/a.jpg')).toBeNull();
+    expect(coverImage(null)).toBeNull();
+  });
+});

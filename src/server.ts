@@ -213,10 +213,12 @@ app.post('/__paso', express.json({ limit: '1kb' }), (req, res) => {
   const previa = b.previa == null ? null : b.previa;
   if (CONFIG_ERROR || req.header('X-Tienda') !== '1' || typeof b.s !== 'string' || !/^[a-f0-9]{32}$/.test(b.s) || typeof b.ruta !== 'string' || !RUTA_RE.test(b.ruta)
     || (previa !== null && (typeof previa !== 'string' || !RUTA_RE.test(previa))) || limited(req, 'paso', 120)) { return; }
+  // De dónde es la visita, aproximado y como texto (ciudad, país): lo mismo que usa «Actividad», sin coordenadas.
+  const p = viewerPlace(req); const lugar = [p.ciudad, p.pais].filter(Boolean).join(', ') || null;
   const origen = typeof b.origen === 'string' ? b.origen.toLowerCase().replace(/[^a-z0-9._ \/-]/g, '').slice(0, 90) : '';
   fetch(`${BACKOFFICE_URL}/api/tienda/v1/recorrido`, {
     method: 'POST', headers: { 'X-Store-Key': STORE_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ sesion: b.s, ruta: b.ruta, previa, origen: origen || 'directo' }), signal: AbortSignal.timeout(4000),
+    body: JSON.stringify({ sesion: b.s, ruta: b.ruta, previa, origen: origen || 'directo', lugar }), signal: AbortSignal.timeout(4000),
   }).catch(() => undefined);
 });
 /** El identificador de cliente de Google de la tienda (público). Se pregunta al back-office y se recuerda 5 minutos; null = la tienda no tiene cuentas. */

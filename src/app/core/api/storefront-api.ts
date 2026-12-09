@@ -112,8 +112,10 @@ export const storeKeyInterceptor: HttpInterceptorFn = (req, next) => {
 };
 
 /** Un artículo del blog como lo lista la tienda. Las fechas son ISO; `actualizado` solo difiere de `publicado` si se editó después. */
-export interface ArticleSummary { slug: string; titulo: string; resumen: string; autor: string | null; publicado: string; actualizado: string; }
-export interface Article extends ArticleSummary { cuerpo: string; }
+/** `imagen`: portada (primera imagen de la tienda en el texto) o nulo; `minutos`: lectura. */
+export interface ArticleSummary { slug: string; titulo: string; resumen: string; autor: string | null; publicado: string; actualizado: string; imagen?: string | null; minutos?: number; }
+/** `portada`: la imagen subida desde el portal (va arriba del texto), o nulo. */
+export interface Article extends ArticleSummary { cuerpo: string; portada?: string | null; }
 
 @Injectable({ providedIn: 'root' })
 export class StorefrontApi {

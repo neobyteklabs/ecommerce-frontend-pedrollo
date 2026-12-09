@@ -462,3 +462,62 @@
 .articulo-html .centro img { display: block; margin: 0 auto; }
 .articulo-html table { display: table; }
 @media (max-width: 480px) { .articulo-html table { display: block; } .articulo-html th, .articulo-html td { padding: 8px; } }
+
+/* Blog como revista: cabecera con filete, artículo de apertura a lo ancho y retícula de tarjetas con portada. */
+.revista-cabecera { border-bottom: 2px solid var(--color-ink); padding-bottom: 20px; margin-bottom: 32px; }
+.revista-cabecera h1 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.05; letter-spacing: -.02em; margin: 6px 0 10px; }
+.revista-cabecera .muted { max-width: 62ch; margin: 0; }
+.revista-ante { margin: 0; font-size: var(--text-xs); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-gold-text); }
+.revista-seccion { font-size: var(--text-xs); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: 40px 0 16px; padding-top: 14px; border-top: 1px solid var(--color-border, #e5e7eb); }
+.revista-reticula { display: grid; gap: 28px 24px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.revista-card { position: relative; display: flex; flex-direction: column; gap: 14px; height: 100%; }
+.revista-portada { aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border, #e5e7eb); }
+.revista-portada img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+.revista-portada.sin-foto { display: grid; place-items: center; background: var(--color-ink); border-color: var(--color-ink); color: var(--color-gold); font-family: var(--font-display); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: var(--text-sm); }
+.revista-card:hover .revista-portada img { transform: scale(1.03); }
+.revista-texto { display: flex; flex-direction: column; gap: 6px; }
+.revista-titular { font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.2; letter-spacing: -.01em; margin: 0; }
+.revista-titular a { color: inherit; text-decoration: none; }
+/* Toda la tarjeta es el enlace del titular. */
+.revista-titular a::after { content: ""; position: absolute; inset: 0; }
+.revista-card:hover .revista-titular a { text-decoration: underline; text-underline-offset: 3px; }
+.revista-resumen { margin: 0; color: var(--color-text-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.revista-meta { margin: 2px 0 0; font-size: var(--text-xs); color: var(--color-text-muted); }
+@media (min-width: 860px) {
+  .revista-card.destacado { flex-direction: row; align-items: center; gap: 36px; }
+  .revista-card.destacado .revista-portada { flex: 0 0 58%; aspect-ratio: 16 / 9; border-radius: 18px; }
+  .revista-card.destacado .revista-texto { gap: 10px; }
+  .revista-card.destacado .revista-titular { font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1.1; }
+  .revista-card.destacado .revista-resumen { font-size: var(--text-lg); -webkit-line-clamp: 4; }
+}
+@media (prefers-reduced-motion: reduce) { .revista-portada img { transition: none; } }
+
+.articulo-portada { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 460px; object-fit: cover; border-radius: 18px; margin: 8px 0 28px; background: var(--color-surface); }
+/* Artículo con formato de revista (cuerpo en HTML envuelto en <div class="revista">): columna de lectura, entradilla con capitular,
+   antetítulos, cita destacada, piezas con foto alternada y figuras con pie. Todo por clase; la tienda quita los estilos en línea. */
+.articulo-html .revista { max-width: 780px; margin: 0 auto; font-size: 1.0625rem; }
+.articulo-html .revista h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; letter-spacing: -.015em; margin: 44px 0 12px; }
+.articulo-html .antetitulo { margin: 40px 0 -36px; font-size: var(--text-xs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--color-gold-text); }
+.articulo-html .entradilla { font-size: 1.25rem; line-height: 1.6; color: var(--color-text); margin-bottom: 24px; }
+.articulo-html .entradilla::first-letter { float: left; font-family: var(--font-display); font-weight: 800; font-size: 4.2rem; line-height: .82; padding: 6px 10px 0 0; color: var(--color-primary); }
+.articulo-html .cita { margin: 36px 0; padding: 22px 0; border-top: 2px solid var(--color-ink); border-bottom: 1px solid var(--color-border, #e5e7eb); border-left: 0; font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.25; letter-spacing: -.01em; color: var(--color-ink); text-align: center; }
+.articulo-html .cita cite { display: block; margin-top: 10px; font-family: var(--font-body); font-size: var(--text-xs); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-muted); }
+.articulo-html .figura { margin: 32px 0; }
+.articulo-html .figura img { display: block; width: 100%; height: auto; border-radius: 16px; background: #fff; }
+.articulo-html .figura figcaption, .articulo-html .pie { margin-top: 8px; font-size: var(--text-xs); color: var(--color-text-muted); text-align: left; }
+.articulo-html .pieza { display: grid; gap: 20px; align-items: center; margin: 28px 0; padding: 20px; background: var(--color-surface); border: 1px solid var(--color-border, #e5e7eb); border-radius: 18px; }
+.articulo-html .pieza img { width: 100%; max-width: 240px; height: auto; margin: 0 auto; display: block; border-radius: 12px; }
+.articulo-html .pieza h3 { font-family: var(--font-display); font-size: 1.35rem; margin: 2px 0 6px; }
+.articulo-html .pieza p { margin: 0 0 8px; }
+.articulo-html .pieza p:last-child { margin-bottom: 0; }
+.articulo-html .numero { display: block; font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; line-height: 1; color: var(--color-gold-text); }
+.articulo-html .material { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--color-gold-soft); color: var(--color-gold-text); font-size: var(--text-xs); font-weight: 700; letter-spacing: .04em; }
+.articulo-html .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; margin: 28px 0; background: var(--color-ink); border-radius: 18px; overflow: hidden; }
+.articulo-html .cifras div { padding: 22px 18px; background: var(--color-ink); color: var(--color-ink-muted); font-size: var(--text-sm); }
+.articulo-html .cifras strong { display: block; font-family: var(--font-display); font-size: 1.9rem; line-height: 1.1; color: #fff; }
+.articulo-html .firma { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--color-border, #e5e7eb); font-size: var(--text-xs); color: var(--color-text-muted); }
+@media (min-width: 720px) {
+  .articulo-html .pieza { grid-template-columns: 240px 1fr; gap: 28px; padding: 24px 28px; }
+  .articulo-html .pieza.inversa { grid-template-columns: 1fr 240px; }
+  .articulo-html .pieza.inversa img { order: 2; }
+}

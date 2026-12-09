@@ -89,3 +89,9 @@ export const isHtmlBody = (src: string | null | undefined): boolean => /^\s*<[a-
 export const htmlText = (src: string): string => src.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 /** La primera imagen propia de la tienda en un cuerpo HTML, o null. */
 export const htmlFirstImage = (src: string): string | null => { for (const m of src.matchAll(/<img\b[^>]*?\ssrc\s*=\s*["']([^"']+)["']/gi)) { const i = safeImage(m[1]); if (i) { return i; } } return null; };
+
+/** Una portada que manda el back-office: imagen propia de la tienda (/media/…) o, con CDN, su dirección https. Cualquier otra cosa, null. */
+export const coverImage = (raw: string | null | undefined): string | null => {
+  const v = (raw ?? '').trim();
+  return safeImage(v) ?? (/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}\/[A-Za-z0-9._~\/%-]+\.(?:jpe?g|png|webp|avif)$/i.test(v) && !v.includes('..') ? v : null);
+};

@@ -12,7 +12,7 @@ const VACIOS: StoreBanners = { hero: [], franja: [], 'banner-marca': [], categor
 const b = (url: string, alt: string, enlace: string | null = null) => ({ url, urlMovil: null, alt, enlace });
 const PAGE = { content: [], totalElements: 0, totalPages: 0, number: 0, size: 8 };
 
-async function home(banners: StoreBanners) {
+async function home(banners: StoreBanners, articulos: object[] = []) {
   TestBed.resetTestingModule();
   TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])] });
   const http = TestBed.inject(HttpTestingController);
@@ -20,6 +20,8 @@ async function home(banners: StoreBanners) {
   f.detectChanges(); TestBed.tick();
   http.expectOne(r => r.url === '/api/tienda/v1/banners').flush(banners);
   http.match(r => r.url === '/api/tienda/v1/productos').forEach(r => r.flush(PAGE));
+  // La portada también pregunta por las guías del blog; sin artículos el bloque no se pinta.
+  http.match(r => r.url === '/api/tienda/v1/articulos').forEach(r => r.flush(articulos));
   await f.whenStable(); f.detectChanges();
   return f.nativeElement as HTMLElement;
 }
@@ -55,6 +57,14 @@ describe('Home · banners (bala 11)', () => {
     // 11-nov: entre la franja y las categorías va el riel de series (la franja sigue pegada al hero).
     expect(franja.nextElementSibling!.getAttribute('data-component')).toBe('Section/Series');
     expect(franja.nextElementSibling!.nextElementSibling!.getAttribute('data-component')).toBe('Section/Categorias');
+  });
+
+  it('las guías del blog aparecen solo cuando hay artículos publicados, y como mucho tres', async () => {
+    expect(q(await home(VACIOS), '[data-component="Section/Blog"]')).toBeNull();
+    const arts = [1, 2, 3, 4].map(i => ({ slug: 'guia-' + i, titulo: 'Guía ' + i, resumen: 'Resumen ' + i, autor: null, publicado: '2026-12-08T00:00:00Z', actualizado: '2026-12-08T00:00:00Z' }));
+    const blog = q(await home(VACIOS, arts), '[data-component="Section/Blog"]')!;
+    expect(blog.querySelectorAll('article').length).toBe(3);
+    expect(blog.querySelector('article a')!.getAttribute('href')).toBe('/blog/guia-1');
   });
 
   it('el banner de marca sustituye la imagen y, sin enlace propio, va a /serie/2cp', async () => {

@@ -5,7 +5,7 @@ import { RouterLink } from '@angular/router';
 import { StorefrontApi } from '../../core/api/storefront-api';
 import { BRAND } from '../../core/brand';
 import { POLITICA } from '../../core/legal';
-import { htmlFirstImage, htmlText, isHtmlBody, parseMarkdown, plainText, readingMinutes, Inline } from '../../core/markdown';
+import { coverImage, htmlFirstImage, htmlText, isHtmlBody, parseMarkdown, plainText, readingMinutes, Inline } from '../../core/markdown';
 import { clip, Seo, SITE } from '../../core/seo';
 import { NotFound } from '../errors/not-found';
 import { fechaLarga } from './blog';
@@ -14,7 +14,7 @@ import { fechaLarga } from './blog';
 export function articleJsonLd(a: { path: string; titulo: string; description: string; publicado: string; actualizado: string; autor: string | null; editor: string; imagen?: string | null }): object {
   return {
     '@context': 'https://schema.org', '@type': 'Article', headline: a.titulo, description: a.description, inLanguage: 'es-MX',
-    mainEntityOfPage: SITE + a.path, ...(a.imagen ? { image: SITE + a.imagen } : {}), datePublished: a.publicado, dateModified: a.actualizado,
+    mainEntityOfPage: SITE + a.path, ...(a.imagen ? { image: a.imagen.startsWith('/') ? SITE + a.imagen : a.imagen } : {}), datePublished: a.publicado, dateModified: a.actualizado,
     author: a.autor ? { '@type': 'Person', name: a.autor } : { '@type': 'Organization', name: a.editor },
     publisher: { '@type': 'Organization', name: a.editor, url: SITE },
   };
@@ -44,6 +44,7 @@ export class MdInline { piezas = input.required<Inline[]>(); }
         <h1 style="font-size:var(--text-2xl);margin:8px 0">{{ a.titulo }}</h1>
         <p class="xs muted" data-testid="articulo-meta">@if (a.autor) { Por {{ a.autor }} · } Publicado el {{ fecha(a.publicado) }}@if (editado()) { · Actualizado el {{ fecha(a.actualizado) }} } · {{ minutos() }} min de lectura</p>
         <p class="articulo-resumen">{{ a.resumen }}</p>
+        @if (portada(); as src) { <img class="articulo-portada" [src]="src" alt="" decoding="async" data-testid="articulo-portada" /> }
         @if (esHtml()) { <div class="articulo-cuerpo articulo-html" data-component="ArticuloCuerpo" [innerHTML]="a.cuerpo" (click)="enlaceInterno($event)"></div> }
         @else {
         <div class="articulo-cuerpo" data-component="ArticuloCuerpo">
@@ -77,6 +78,8 @@ export class Post {
   articulo = computed(() => this.remote.hasValue() ? this.remote.value() ?? null : null);
   noExiste = computed(() => (this.remote.error() as { status?: number } | undefined)?.status === 404);
   fallo = computed(() => !!this.remote.error() && !this.noExiste());
+  /** La portada subida desde el portal; las imágenes del texto ya van en el texto. */
+  portada = computed(() => coverImage(this.articulo()?.portada));
   esHtml = computed(() => isHtmlBody(this.articulo()?.cuerpo));
   bloques = computed(() => this.esHtml() ? [] : parseMarkdown(this.articulo()?.cuerpo ?? ''));
   minutos = computed(() => readingMinutes(this.esHtml() ? htmlText(this.articulo()?.cuerpo ?? '') : plainText(this.bloques())));
@@ -96,6 +99,8 @@ export class Post {
     const a = this.articulo(); if (!a) { return; }
     this.title.setTitle(`${a.titulo} · Blog · ${this.brand.vendedor.nombreComercial}`);
     const path = `/blog/${a.slug}`, description = clip(a.resumen);
-    this.seo.set({ path, description, type: 'article', jsonLd: articleJsonLd({ path, titulo: a.titulo, description, publicado: a.publicado, actualizado: a.actualizado, autor: a.autor, editor: this.brand.vendedor.nombreComercial, imagen: this.esHtml() ? htmlFirstImage(a.cuerpo) : (this.bloques().find(b => b.t === 'img') as { src: string } | undefined)?.src ?? null }) });
+    // Lo que se ve al compartir el enlace: la portada subida o, si no hay, la primera imagen de la tienda en el texto.
+    const imagen = this.portada() ?? (this.esHtml() ? htmlFirstImage(a.cuerpo) : (this.bloques().find(b => b.t === 'img') as { src: string } | undefined)?.src ?? null);
+    this.seo.set({ path, description, type: 'article', image: imagen, jsonLd: articleJsonLd({ path, titulo: a.titulo, description, publicado: a.publicado, actualizado: a.actualizado, autor: a.autor, editor: this.brand.vendedor.nombreComercial, imagen }) });
   });
 }
